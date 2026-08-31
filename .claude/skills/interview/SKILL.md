@@ -229,6 +229,23 @@ She pastes code plus outcome. Work the actual result:
 
 Close the loop on every gap before rating.
 
+**Then measure the pacing — do not ask her for it.** Every prompt is timestamped in
+`<knowledge-dir>/logs/prompts.log`. Diff two turns:
+
+```bash
+grep -n "<her release-turn text>\|<her submission-paste text>" \
+  "$(scripts/agentware config --knowledge-dir-only)/logs/prompts.log"
+# then read the [ISO timestamp] header line above each hit
+```
+
+The **release turn** is her last message before you said "go solve it"; the **submission
+turn** is the one where she pastes the result. The log is **UTC**; LeetCode's *"Submitted
+at"* is **local** — state the offset when they disagree. Record any mid-clock question she
+asked (a syntax handout, a hint) with its own timestamp, so its cost in seconds is visible.
+
+Asking her to time herself is wrong twice over: the number already exists, and self-reported
+timing is the least reliable field in the record.
+
 ### 8 · Verdict
 
 Score it as a real debrief. Terse, honest, specific:
@@ -240,7 +257,7 @@ Code quality      — /5   naming, structure, Python idiom
 Communication     — /5   did she explain before coding?
 Edge cases        — /5   which did she name unprompted?
 Complexity        — /5   stated correctly, with the WHY, unprompted?
-Pacing            —      finished in N of 30 min
+Pacing            —      finished in N of 30 min  (from prompts.log, never asked)
 
 VERDICT: HIRE / NO HIRE  (intern bar)
 ```
