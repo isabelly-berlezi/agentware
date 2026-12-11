@@ -1,0 +1,107 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+**A released version is a signed tag.** Every heading below other than
+`[Unreleased]` corresponds to an annotated, SSH-signed `vX.Y.Z` tag verified
+against a pinned publisher key — the shape the updater will accept and nothing
+else (see [`docs/release-signing.md`](docs/release-signing.md)). There is no
+tagged release yet, so everything shipped so far sits under `[Unreleased]`.
+
+## [Unreleased]
+
+### Added
+
+- **A layered, stdlib-only package.** All domain code moved out of a single
+  entrypoint into `scripts/agentware_lib/`, a package whose layers import
+  strictly downward (`core → knowledge → retrieval → ops → features → cli`).
+  The entrypoint is now a `sys.path` bootstrap and a dispatch tail.
+- **Per-module verb declaration.** Each CLI verb is declared by the module that
+  owns it and discovered by walking the package, so adding a verb touches
+  exactly one file instead of a central registry.
+- **`agentware scaffold new|check`** — emits a compliant unit (module, mirrored
+  owning test, router row, parity row) and runs the generators, plus an audit
+  mode that answers the same wiring questions from the outside.
+- **Org / team mode.** An optional multi-team knowledge root with per-team
+  shards, provenance stamping, cross-team write isolation, curator-gated shared
+  writes, and deterministic fleet reporting. With the org keys unset, resolution
+  is byte-identical to a flat single-operator install.
+- **A five-surface vendor-neutrality gate plus its two task-83 companions.** The
+  scan grades the tree, its paths, its empty directories, its git metadata and
+  the branch commit range; `tests/_neutrality_redact.py` is the WRITE side, so a
+  generator that commits captured output neutralises it through the same needle
+  set rather than leaving a token no later wave can clear; and
+  `tests/_portability_store.py` adds the object-store census, which classifies
+  every commit beyond the base ref by the weakest `git push` that could publish
+  it — reachability is not publishability, and a store keeps every abandoned
+  rewrite and fetched tip a range walk never sees.
+- **A generated module manifest** (`catalog/modules.json`) enumerating every
+  Python and shell file with its layer, ceiling and owning test, and the ratchets
+  that keep the tree modular: per-file and per-function ceilings, the layer
+  direction rule, test-ownership, and a negative test proving each violation
+  shape reddens the suite.
+- **A web dashboard** (`webui/`) served by the stdlib sidecar, which binds
+  loopback only and confines every served path through a dedicated kernel.
+- **Contributor documentation**: [`docs/architecture.md`](docs/architecture.md)
+  (rendered from the manifest and gated against it) and
+  [`docs/add-a-feature.md`](docs/add-a-feature.md), which is executed in a
+  scratch checkout by its own test rather than proofread.
+- **Community-health documents**: this changelog, `CONTRIBUTING.md`,
+  `SECURITY.md`, `CODE_OF_CONDUCT.md`, and issue and pull-request templates.
+- **Continuous integration, through one entrypoint.** `python3 tests/_ci_gate.py`
+  declares every gate CI runs — the four tier-scoped suite runs, the portability,
+  parity, body-differ, constant-differ and modularity-ratchet gates, the
+  modularity negative test and steering lint — and
+  [`.github/workflows/ci.yml`](.github/workflows/ci.yml) calls exactly that, with
+  no gate command of its own. A red in CI is reproduced locally by running the
+  same line, and a gate cannot be added to one side without the other.
+- **A publishable-history gate.** `python3 tests/_commit_series.py` reads the
+  whole branch range and fails on a second author identity — in the author
+  field, the *committer* field, or a `Co-Authored-By:` / `Generated with`
+  trailer — on a date outside the declared window or committed before it was
+  authored, on a junk or non-conventional subject, and on a merge commit or a
+  range that got shorter. The portability gate scans the commit range for vendor
+  *tokens*; this scans the *shape* of the series, which is where a stray
+  identity survives a perfectly scrubbed working tree.
+- **A fresh-clone bootstrap proof.** One documented command,
+  `python3 tests/_ci_gate.py --profile bootstrap`, takes a brand-new clone to a
+  verified working state with no install step and no network — asserted from a
+  directory proven empty, under a patched `HOME` so a real knowledge base is
+  never touched.
+
+### Fixed
+
+- **Three documented structural checkers could not fail.**
+  `python3 tests/_ceiling_gate.py` and `python3 tests/_modularity_rules.py` had
+  no `__main__` dispatch, so running either imported a module and exited 0;
+  `python3 tests/_manifest_gen.py --check` ignored the flag and printed the
+  manifest instead of comparing it. All three are named in `CONTRIBUTING.md` and
+  `docs/architecture.md` as checks a contributor should run. Each now reports a
+  verdict and exits non-zero on a finding, and a gate arm proves each goes red on
+  a planted defect. (The invariants themselves were never unguarded — the gates
+  tier enforced them throughout; it was the command-line form that was vacuous.)
+
+### Changed
+
+- **Knowledge retrieval is deterministic end to end.** No model writes or ranks
+  memory; the BM25 retriever and its cache are the sole ranking path, gated
+  against a recorded benchmark so a change that loses recall cannot merge.
+- **The anti-monolith rules are always-on steering** (`R-MOD-01..12` in
+  `AGENTS.md`), while the procedure for applying them is an on-demand skill.
+
+### Removed
+
+- **The single-file monolith.** The strangler migration completed: every verb
+  moved to its owning module, the compatibility shim was deleted, and the
+  routing tests now assert the legacy arm is unreachable.
+
+### Security
+
+- **A tree-wide personal-data guard.** `scripts/agentware audit` resolves the
+  live operator identity at runtime and fails if any of it reaches a tracked
+  file, so the published package ships zero operator data.
+- **Verify-or-decline updates.** The updater is opt-in, off by default, and
+  fails closed when no publisher key is pinned.

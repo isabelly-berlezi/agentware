@@ -12,11 +12,14 @@ the synthetic index.json directly instead.
 """
 
 import contextlib
+import inspect
 import io
 import importlib.util
 import os
 import shutil
+import sys
 import tempfile
+import types
 import unittest
 from importlib.machinery import SourceFileLoader
 
@@ -24,19 +27,616 @@ from importlib.machinery import SourceFileLoader
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI_PATH = os.path.join(REPO_ROOT, "scripts", "agentware")
 
+#: The preserved monolith, byte-identical to `aw-pre-merge:scripts/agentware`.
+#: Present only during the strangler window (feature 260813 tasks 25..56).
+LEGACY_PATH = os.path.join(REPO_ROOT, "scripts", "agentware_legacy.py")
+
+#: The product's own recursion guard (`retrieval.ledger._record_test_passrate_detail`,
+#: `ops.audit._audit_tests_check`): when set, a verb that would shell the suite to
+#: measure a pass-rate records "not measured" instead. Named here rather than
+#: spelled inline so `run_cli` and the gate that proves it stay on ONE string.
+NESTED_UNITTEST_ENV = "AGENTWARE_NESTED_UNITTEST"
+
 _CLI_MODULE = None
+
+#: `sys.modules` key holding the ONE CLI module object the suite may have. Not a
+#: real import path -- nothing can reach it with an `import` statement -- and
+#: deliberately outside the `agentware_lib` namespace the write-through scans.
+_CLI_SYS_KEY = "agentware_cli"
+
+
+def first_party_modules():
+    """Top-level module names that SHIP IN THIS REPO under `scripts/`.
+
+    INV-6 is "zero hard DEPENDENCIES", not "zero imports": a name that resolves
+    to a file the clone already carries installs nothing, downloads nothing and
+    cannot go missing. `agentware_lib` is the package's own decomposed body, so
+    the stdlib-only scans must not read it as a third-party dependency — but
+    they must go on catching a real one.
+
+    DERIVED from disk, never hardcoded: a hardcoded allowlist is how a scan
+    keeps passing after the thing it allowed was renamed, and this migration
+    renames modules constantly. Anything that appears under `scripts/` without
+    being committed here would still have to be a tracked repo file to appear at
+    all, which is the property the check actually cares about.
+    """
+    scripts = os.path.join(REPO_ROOT, "scripts")
+    names = set()
+    for entry in os.listdir(scripts):
+        full = os.path.join(scripts, entry)
+        if entry.endswith(".py"):
+            names.add(entry[:-3])
+        elif os.path.isdir(full) and os.path.isfile(
+                os.path.join(full, "__init__.py")):
+            names.add(entry)
+    return names
+
+
+def cli_source():
+    """The CLI IMPLEMENTATION source, wherever it currently lives.
+
+    A source-scanning test asserts on the implementation, not on a path. Task 25
+    turned `scripts/agentware` into a thin facade and moved the monolith's body
+    to `scripts/agentware_legacy.py` (which the facade execs into its own
+    namespace), so a test still reading CLI_PATH alone would scan a 74-line
+    docstring and pass — or fail — for reasons that have nothing to do with the
+    behaviour it guards. That is the silent-vacuous shape this migration keeps
+    finding, so the seam is defined ONCE here rather than re-pinned per test.
+
+    Returns the entrypoint, the legacy module while it exists, AND the module that
+    owns each PORTED verb (feature 260813 task 38). That third part is not an
+    embellishment: from the first port the implementation is SPLIT across two
+    trees, so a scan reading only the monolith reports a ported function as
+    "removed" rather than as "moved", and by task 56 — when the monolith is gone —
+    it would scan a facade with no `def` in it and report every guarded property as
+    satisfied. The set is resolved LIVE from `strangler.PORTED_VERBS` crossed with
+    the DISCOVERED verb registration, so it grows with each port and needs no
+    edit here; ordering is that registration's, so the concatenation is
+    deterministic. Every part starts its defs at column 0, so line-order scans that
+    track the enclosing definition are unaffected by the concatenation.
+    """
+    parts = []
+    for path in (CLI_PATH, LEGACY_PATH):
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                parts.append(fh.read())
+    for path in ported_module_paths():
+        with open(path, encoding="utf-8") as fh:
+            parts.append(fh.read())
+    return "\n".join(parts)
+
+
+def ported_module_paths():
+    """Absolute paths of the lib modules owning a verb in ``PORTED_VERBS``.
+
+    In discovered display order, de-duplicated (one module may own several verbs)
+    and filtered to files that exist. Importing the facade first is what puts
+    `scripts/` on `sys.path`, so this resolves under a bare
+    `python3 -m unittest` from the repo root exactly as `load_lib` does.
+    """
+    load_cli()
+    from agentware_lib import strangler, verbs
+    seen, out = set(), []
+    for verb, module, _attr in verbs.registration():
+        if verb not in strangler.PORTED_VERBS or module in seen or not module:
+            continue
+        seen.add(module)
+        path = os.path.join(REPO_ROOT, "scripts",
+                            *(module.split("."))) + ".py"
+        if os.path.isfile(path):
+            out.append(path)
+    # ...plus EVERY other lib module, walked from disk in sorted order.
+    #
+    # A verb's implementation is no longer one module — `update` alone spans six
+    # (pkgstate / pkgchannel / pkgapply / pkgreconcile / pkgupdater + the CLI) —
+    # so a scan seeing only the registrar reports properties proven by the other
+    # five as ABSENT. That is the silent-vacuous shape this helper exists to
+    # prevent, and by task 56 the monolith is gone and the lib IS the whole
+    # implementation, so walking it is also the end state.
+    #
+    # Walked from DISK, deliberately NOT from `sys.modules`: that set accumulates
+    # as tests import things, so the scanned surface would depend on test ORDER —
+    # a gate that passes alone and fails in company (or worse, the reverse).
+    lib_root = os.path.join(REPO_ROOT, "scripts", "agentware_lib")
+    for base, dirs, names in os.walk(lib_root):
+        dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+        for name in sorted(names):
+            if not name.endswith(".py"):
+                continue
+            path = os.path.join(base, name)
+            if path not in out:
+                out.append(path)
+    return out
+
+
+def _same_symbol_two_copies(name, cur, previous):
+    """True when `cur` and `previous` are the SAME symbol living in two places.
+
+    This exists only for the strangler window, and it disappears with the shim.
+    While a verb is unported, the preserved monolith and the lib each define a
+    copy of the shared helpers (`_run_gate`, `save_lanes`, `_mq_integrate_*`, …).
+    They are equal in behaviour but are DISTINCT function objects, so the
+    name-plus-value match above forwards nothing — and a test that patches the
+    facade then stubs the copy the code under test never calls. That failure is
+    silent in the worst way: the stub is installed, the assertion runs, and the
+    REAL collaborator did the work.
+
+    The match is deliberately narrow — both sides must be plain functions
+    carrying the SAME `__name__` and the SAME parameter list. Two unrelated
+    functions that agree on both of those, under a name the facade also exports,
+    is not a case this codebase has; a same-named helper with a different
+    signature (the realistic collision) is excluded by the signature check.
+    """
+    if not (inspect.isfunction(cur) and inspect.isfunction(previous)):
+        return False
+    if cur.__name__ != previous.__name__ or cur.__name__ != name:
+        return False
+    try:
+        return (inspect.signature(cur).parameters.keys()
+                == inspect.signature(previous).parameters.keys())
+    except (TypeError, ValueError):
+        return False
+
+
+_LIB_WALKED = [False]
+
+
+def _import_all_lib_modules():
+    """Import every `agentware_lib` submodule once, so name resolution is TOTAL.
+
+    LAZY and memoized: called only when a name cannot be found among the modules
+    already imported. Doing it eagerly at `load_cli()` changed the import state of
+    every test in the suite -- ~217 extra modules imported before anything ran --
+    and produced 13 order-dependent failures that all passed in isolation. While
+    the monolith exists this never runs at all, because `__getattr__` never fires.
+
+    `_lib_owner_of` searches `sys.modules`, which holds only what something
+    happened to import. Without this walk the answer to "which module owns this
+    name" would depend on which tests ran first — found in one session, missing in
+    another. That is the worst possible property for a harness, so the walk makes
+    it order-independent. Failures are skipped: an optional-dependency module that
+    cannot import is not a reason to fail every test.
+
+    `scripts/` goes on sys.path here as well as in the facade, because this runs
+    BEFORE the facade is exec'd.
+    """
+    import pkgutil
+    scripts_dir = os.path.dirname(os.path.abspath(CLI_PATH))
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    try:
+        import agentware_lib
+    except Exception:                       # pragma: no cover - no lib present
+        return
+    for info in pkgutil.walk_packages(agentware_lib.__path__,
+                                      prefix="agentware_lib."):
+        try:
+            importlib.import_module(info.name)
+        except Exception:                   # pragma: no cover - optional deps
+            continue
+
+
+def _lib_owner_of(name):
+    """The lib module that DEFINES `name`, else the first that RE-EXPORTS it.
+
+    Prefers the definer (`value.__module__ == modname`) over a re-exporter,
+    because `_ConfigMirrorModule.__setattr__` forwards a patch to every binding
+    and the patch must reach the definition rather than one of its copies.
+    Deterministic: candidates are considered in sorted module order, so two
+    modules re-exporting the same name always resolve the same way.
+    """
+    hit = _scan_imported_for(name)
+    if hit[0] is not None:
+        return hit
+    # Not among the modules imported so far -- walk the package once, then retry.
+    _import_all_lib_modules()
+    return _scan_imported_for(name)
+
+
+class _Absent:
+    """Sentinel for "this name had no previous value on the mirror".
+
+    A plain `None` cannot carry that meaning: `SOME_FLOOR = None` is a real,
+    common patch (turn the feature OFF), and a dict `.get()` returning None for
+    both cases makes the two indistinguishable. Every place that has to decide
+    "is there a previous value to key the write-through on" asks `is _ABSENT`.
+    """
+
+    __slots__ = ()
+
+    def __repr__(self):  # pragma: no cover - diagnostics only
+        return "<absent>"
+
+
+_ABSENT = _Absent()
+
+
+def _is_lib_submodule_ref(val):
+    """True iff `val` is a reference to an `agentware_lib` SUBMODULE.
+
+    THE EXCLUSION RULE, NARROWED (task 94). b6a9de6 skipped EVERY `ModuleType`
+    value, which fixed the real collision it was written for -- a package
+    attribute (`agentware_lib.retrieval.acr`, the submodule) shadowing the
+    function of the same name defined inside it -- but over-reached. The
+    monolith opens with `import subprocess`, `import time`, `import os`,
+    `import json` and a dozen more, so those STDLIB module objects genuinely
+    WERE in the namespace this shim stands in for; only `agentware_lib`
+    submodules never were (the monolith reaches the lib through `from ...
+    import <symbol>`, never by binding a package attribute).
+
+    Keeping the narrow rule is also what makes an external module a HONEST
+    patch seam: `sys.modules` holds one object per module, so a test that
+    stubs `CLI.subprocess.run` is mutating the very object the lib
+    implementation reads. There is no copy to go vacuous against.
+    """
+    return (isinstance(val, types.ModuleType)
+            and getattr(val, "__name__", "").startswith("agentware_lib"))
+
+
+def _scan_imported_for(name):
+    """`_lib_owner_of` over the ALREADY-imported lib modules only."""
+    fallback = None
+    for modname in sorted(m for m in sys.modules
+                          if isinstance(m, str) and m.startswith("agentware_lib")):
+        m = sys.modules.get(modname)
+        if m is None or name not in vars(m):
+            continue
+        val = vars(m)[name]
+        if _is_lib_submodule_ref(val):
+            continue          # a submodule named like the symbol, not the symbol
+        if getattr(val, "__module__", None) == modname:
+            return m, val
+        if fallback is None:
+            fallback = (m, val)
+    return fallback if fallback else (None, None)
+
+
+class _ConfigMirrorModule(types.ModuleType):
+    """CLI module type that MIRRORS config-redirect writes onto the lib.
+
+    STRANGLER-WINDOW TEST BRIDGE (feature 260813; remove with the passthrough at
+    task 56). ~180 tests isolate state by rebinding `mod.HOME_CONFIG` /
+    `mod.CONFIG_PATHS` on the CLI module. As each port moves a reader into
+    `agentware_lib`, that reader resolves the value from
+    `agentware_lib.core.config` instead, and a rebind here stops reaching it — so
+    the test silently falls back to the OPERATOR'S REAL `~/.agentware` and
+    read/writes live state. That is not a failing test, it is a dangerous passing
+    one; task 40 hit it across 117 tests in 18 files at once.
+
+    Mirroring here rather than in the shipped monolith is deliberate. The monolith
+    is `exec`'d into the facade's globals, so it cannot reach its own module
+    object (`sys.modules[__name__]` is not it) — and test-harness scaffolding does
+    not belong in shipped code regardless. This class is applied to the module
+    object THIS function creates, so it is confined to the suite.
+
+    Narrow by design: only the two documented monkeypatch globals mirror
+    (configkeys.py names them); every other attribute write is ordinary. Reads are
+    untouched — the value still lives in the module's own dict.
+    """
+
+    _MIRRORED = ("HOME_CONFIG", "CONFIG_PATHS")
+
+    #: name -> owning agentware_lib module, for every symbol the CLI RE-EXPORTS
+    #: from the lib. Built once, lazily, by asking each attribute where it was
+    #: defined. This is what makes `mock.patch.object(mod, "_git_timed")` still
+    #: reach the ported reader: the patch target moved with the implementation,
+    #: and a rebind on the CLI alone would be a patch that silently patches
+    #: nothing while the real function keeps running.
+    def _lib_bindings(self, name, previous):
+        """Every lib module binding `name` to the value being REPLACED.
+
+        `previous` is `_ABSENT` when the mirror held no prior value at all —
+        distinct from a prior value that genuinely WAS None (see below).
+
+        Matched on NAME plus value, not on identity alone. Identity is too strict:
+        `CLI.REPO_ROOT` and `core.paths.REPO_ROOT` are computed independently, so
+        they are EQUAL but not the same object, and an identity-only sweep would
+        silently forward nothing — a patch that patches nothing while the real
+        value keeps being used.
+
+        Resolved FRESH on every write rather than cached: a cached map goes stale
+        the moment a later test imports another lib module. Keying on the PREVIOUS
+        value also makes restore work for free — after a patch those modules hold
+        the mock, so `mock.patch` undoing itself finds exactly the same bindings.
+        """
+        # NOTHING is excluded by VALUE any more (task 94). Interning was the
+        # original worry — which is why numbers were skipped at first — but the
+        # match below is on NAME *and* value, and the name is discriminator
+        # enough: a lib module binding the same NAME to the same value is the
+        # same constant. Excluding ints meant every numeric THRESHOLD a test
+        # patches (checkup's corpus cap, the worktree cap, the p50 budget)
+        # silently failed to forward, so the probe graded against the shipped
+        # default while the test believed otherwise.
+        #
+        # `None` was the last value still excluded, and it was excluded for a
+        # reason that is NOT about the value at all: `self.__dict__.get(name)`
+        # returned None both for "the previous value WAS None" and for "there is
+        # no previous value", and only the second may forward nowhere. The two
+        # are now told apart by the `_ABSENT` sentinel at the call site, so a
+        # genuine None forwards like any other value. Conflating them cost a
+        # PERMANENT hole: a test setting a constant to None (the ubiquitous
+        # "disable this feature" patch) left every lib copy stuck at None, and
+        # because the NEXT write then had `previous is None` too, it forwarded
+        # nowhere either — the mirror alone took the new value while the product
+        # kept reading None for the rest of the process, across test modules.
+        if previous is _ABSENT:
+            return []
+        out = []
+        for modname, m in list(sys.modules.items()):
+            if not (isinstance(modname, str)
+                    and modname.startswith("agentware_lib") and m is not None):
+                continue
+            try:
+                if name not in vars(m):
+                    continue
+                cur = vars(m)[name]
+                if cur is previous or cur == previous:
+                    out.append(m)
+                elif _same_symbol_two_copies(name, cur, previous):
+                    out.append(m)
+            except Exception:
+                continue
+        return out
+
+
+    def __getattr__(self, name):
+        """Resolve a name the CLI module does not define from `agentware_lib`.
+
+        TASK 56. While the monolith exists this never fires: it is `exec`'d into
+        the module's globals, so every legacy symbol is already in the module dict
+        and normal lookup wins. Once the monolith is DELETED it carries the whole
+        suite — 2,273 of the 2,411 failures in the deletion probe were this single
+        AttributeError, ~3,000 reads of `CLI.<name>` with nothing to hit.
+
+        Resolving here rather than repointing every call site is deliberate, and
+        it is not the shim rebuilt in the harness: the value is fetched from the
+        module that OWNS it and CACHED in this module's dict, which is what keeps
+        the write-through in `__setattr__` working. That forwarding keys on the
+        PREVIOUS value, so a name never read would have no previous value and a
+        patch on it would forward nowhere — read-then-patch is the dominant shape
+        in this suite, so caching on read is what keeps patches honest rather
+        than silently vacuous.
+        """
+        if name.startswith("__") and name.endswith("__"):
+            raise AttributeError(name)
+        owner, val = _lib_owner_of(name)
+        if owner is None:
+            raise AttributeError(
+                "module %r has no attribute %r, and no agentware_lib module "
+                "defines it either" % (self.__name__, name))
+        types.ModuleType.__setattr__(self, name, val)
+        return val
+
+    def __setattr__(self, name, value):
+        # `_ABSENT`, not None: "no previous value" and "the previous value was
+        # None" are DIFFERENT facts and only the first may forward nowhere.
+        previous = self.__dict__.get(name, _ABSENT)
+        if isinstance(previous, types.ModuleType):
+            # REFUSE a wholesale MODULE rebind, loudly (task 94).
+            #
+            # `CLI.subprocess` / `CLI.os` / `CLI.time` are the stdlib module
+            # OBJECTS the monolith imported at its head, and the suite patches
+            # them the only way that works: mutating an attribute ON the shared
+            # object (`CLI.subprocess.run = fake`), which every importer sees
+            # because `sys.modules` holds ONE instance.
+            #
+            # A wholesale rebind has no honest handling. Forwarding it would
+            # swap the module out of every lib module that imports it -- 144
+            # for `os`, 113 for `json`, 34 for `subprocess`, measured -- a
+            # process-wide swap whose restore depends entirely on the reverse
+            # forward finding all of them again. NOT forwarding is worse: the
+            # rebind lands on this module alone, the implementation keeps
+            # reading the real module, and the test passes while patching
+            # nothing. Both are silent, so neither is allowed; the seam that
+            # does work is named instead.
+            raise AttributeError(
+                "refusing to rebind module attribute %r on %r: patch the "
+                "attribute ON the module instead (e.g. `%s.%s = fake`), which "
+                "reaches every reader through sys.modules. A wholesale rebind "
+                "either forwards into every lib module that imports it or "
+                "silently patches nothing." % (
+                    name, self.__name__, name, "<attr>"))
+        types.ModuleType.__setattr__(self, name, value)
+        # Resolved BEFORE any forward: `_lib_bindings` matches on the PREVIOUS
+        # value, so writing to one target first would stop the rest matching.
+        targets = self._lib_bindings(name, previous)
+        if name in self._MIRRORED:
+            # The OWNER is mirrored unconditionally -- including when there is no
+            # previous value at all, which `_lib_bindings` deliberately forwards
+            # nowhere. `load_cli` applies this class only AFTER exec precisely so
+            # the module body's own assignment of the real home does not clobber
+            # a redirect an outer test already installed on the lib, and that
+            # ordering is only safe while the owner write is unconditional.
+            try:
+                import agentware_lib.core.config as _libconfig
+                if _libconfig not in targets:
+                    targets.append(_libconfig)
+            except Exception:
+                pass
+        # The CONSUMERS are forwarded too, and this is not a refinement (task 94).
+        # `_MIRRORED` used to `return` after writing the owner, so a lib module
+        # that did `from agentware_lib.core.config import HOME_CONFIG` -- binding
+        # the VALUE at import, not the module -- kept the operator's REAL home for
+        # the whole process. That is the exact failure this class exists to
+        # prevent, inverted: the test rebinds, believes it is hermetic, and the
+        # implementation reads `~/.agentware`. It stayed invisible while the
+        # monolith stood because `CLI.<name>` then resolved to the monolith's own
+        # copy, whose `__globals__` IS this module dict, so the rebind was read
+        # back directly and no consumer was consulted. `features.skilllock` is the
+        # live instance -- `_skill_lock_path()` resolved the real lockfile path
+        # under a redirected HOME.
+        for m in targets:
+            try:
+                setattr(m, name, value)
+            except Exception:
+                pass
 
 
 def load_cli():
-    """Import scripts/agentware as a module (cached). Stdlib importlib only."""
+    """Import scripts/agentware as a module (cached). Stdlib importlib only.
+
+    Cached in `sys.modules`, not only in this module's global, and that is not
+    belt-and-braces (task 95). Under `discover -s tests -t .` BOTH `tests/` and
+    the `tests` package are importable, and the suite uses both spellings --
+    ~144 files say `import _fixtures`, ~164 say `from tests._fixtures import`.
+    Python treats those as two DIFFERENT modules, so this file was executed
+    twice, each copy holding its own `_CLI_MODULE` and its own
+    `_ConfigMirrorModule` class object.
+
+    Two CLI modules is not a compatibility seam, it is a coin flip. Writes
+    through one still reach the lib OWNER (so the product sees a patch), but
+    the other copy's dict keeps the pre-patch value -- so a test reading
+    `CLI.<name>` to capture "the current value", and restoring it afterwards,
+    can write a stale value back over a live redirect. That is the same silent
+    shape the mirror exists to prevent, one level up.
+
+    A single `sys.modules` entry makes the seam single-instance whichever
+    spelling a test imports. The key is not importable as a package path, so
+    nothing acquires it by accident, and it does not begin with
+    `agentware_lib`, so the write-through scan never mistakes it for an owner.
+    """
     global _CLI_MODULE
     if _CLI_MODULE is None:
-        loader = SourceFileLoader("agentware_cli", CLI_PATH)
-        spec = importlib.util.spec_from_loader("agentware_cli", loader)
-        mod = importlib.util.module_from_spec(spec)
-        loader.exec_module(mod)
-        _CLI_MODULE = mod
+        shared = sys.modules.get(_CLI_SYS_KEY)
+        # Duck-typed, NOT isinstance: the whole point is that the other copy of
+        # this file has its own `_ConfigMirrorModule` class object, so an
+        # isinstance check would reject exactly the module we are adopting.
+        if shared is not None and type(shared).__name__ == "_ConfigMirrorModule":
+            _CLI_MODULE = shared
+        else:
+            loader = SourceFileLoader(_CLI_SYS_KEY, CLI_PATH)
+            spec = importlib.util.spec_from_loader(_CLI_SYS_KEY, loader)
+            mod = importlib.util.module_from_spec(spec)
+            loader.exec_module(mod)
+            # Applied AFTER exec: the module body itself assigns HOME_CONFIG to
+            # the real home, and mirroring that would clobber a redirect an
+            # outer test had already installed on the lib.
+            mod.__class__ = _ConfigMirrorModule
+            _populate_lib_names(mod)
+            sys.modules[_CLI_SYS_KEY] = mod
+            _CLI_MODULE = mod
+    _rebind_tick_registry(_CLI_MODULE)
     return _CLI_MODULE
+
+
+
+def attach_lib_resolver(mod):
+    """Give ANY separately-loaded CLI module the same lib name resolution.
+
+    Four suites load `scripts/agentware` under their own module names
+    (`aw_g1harden`, `aw_schemaguard`, `aw_gatebaseline`, `agentware_cli_smoke`)
+    to get an isolated namespace. They build plain module objects, so they miss
+    `_ConfigMirrorModule` entirely — and with the monolith deleted every legacy
+    read through them raises. Applying the class here rather than copying the
+    resolver into each keeps ONE definition of "where does this name live".
+
+    Returns `mod` so it can wrap a loader call directly.
+    """
+    mod.__class__ = _ConfigMirrorModule
+    return mod
+
+def _populate_lib_names(mod):
+    """Bind every already-imported lib name onto the CLI module, as the exec did.
+
+    `mock.patch.object` reads `target.__dict__[name]` DIRECTLY to decide whether
+    the attribute is local. A name reachable only through `__getattr__` is not in
+    that dict, so mock takes its non-local path and, on exit, DELETES the
+    attribute instead of restoring it -- and the write-through in `__setattr__`
+    never sees a restore, so the owning lib module keeps the mock for the rest of
+    the process. That is unbounded cross-test pollution: the 6 package suites went
+    from 62 passing to 12 failing purely on that, all of them passing alone.
+
+    Binding the names up front reproduces exactly what the monolith's `exec` gave
+    this module, so mock takes the local path it has always taken. Only names
+    ALREADY imported are bound -- importing the whole package eagerly is what
+    caused an earlier round of order-dependent failures, and importing
+    `agentware_lib.cli` (which the facade does) already pulls in nearly all of it.
+    `__getattr__` remains the fallback for the remainder.
+
+    Never OVERWRITES a name the module already defines: the facade's own bindings
+    and, while it exists, the exec'd monolith's, both win.
+
+    The package IS walked here, unlike the resolver's lazy path: binding has to
+    happen BEFORE a test patches, and `agentware_lib.cli` alone does not reach
+    every module (`features.pkgapply` among them). The walk is imports only --
+    the thing that made an earlier eager version harmful was that it also ran at
+    a point where module-level side effects had somewhere to leak; tick-job
+    registration is explicit now, so this is binding, not behaviour.
+    """
+    _import_all_lib_modules()
+    for modname in sorted(m for m in sys.modules
+                          if isinstance(m, str) and m.startswith("agentware_lib")):
+        m = sys.modules.get(modname)
+        if m is None:
+            continue
+        for name, val in list(vars(m).items()):
+            if name.startswith("__") or name in mod.__dict__:
+                continue
+            # NEVER bind an agentware_lib SUBMODULE reference.
+            # `agentware_lib.retrieval` holds an attribute `acr` pointing at the
+            # SUBMODULE, while the function the suite wants is `acr` INSIDE it --
+            # binding the package attribute made `CLI.acr(...)` raise "module
+            # object is not callable" in 16 tests. An EXTERNAL module (stdlib and
+            # friends) is the opposite case: the monolith imports `subprocess`,
+            # `time`, `os`, `json` at its head, so those names really were in the
+            # namespace this reproduces. See `_is_lib_submodule_ref`.
+            if _is_lib_submodule_ref(val):
+                continue
+            if isinstance(val, types.ModuleType):
+                types.ModuleType.__setattr__(mod, name, val)
+                continue
+            if getattr(val, "__module__", None) == modname or not callable(val):
+                types.ModuleType.__setattr__(mod, name, val)
+
+
+def _rebind_tick_registry(mod):
+    """Point the lib's tick-job registry at THIS module's callables.
+
+    STRANGLER-WINDOW TEST BRIDGE (remove with the passthrough at task 56).
+    `_TICK_JOB_REGISTRY` moved into the lib at task 43, but the jobs are still
+    registered BY the monolith, which 17 test modules `exec` into namespaces of
+    their own. The registry is imported once and cached, so its entries end up
+    closing over whichever namespace registered LAST — which is usually not the
+    cached module the tests patch. The symptom is brutal to diagnose: a patch on
+    the live namespace appears to do nothing while a job bound to a DEAD namespace
+    runs unpatched.
+
+    Production is unaffected (one exec, one registration). This re-points each
+    entry's callables at the cached module by NAME on every `load_cli()`, so the
+    module a test is about to patch is always the one the dispatcher runs.
+    """
+    try:
+        import agentware_lib.ops.tickcmd as tickcmd
+    except Exception:
+        return
+    for job in tickcmd._TICK_JOB_REGISTRY:
+        for slot in ("enabled", "due", "run"):
+            fn = job.get(slot)
+            name = getattr(fn, "__name__", None)
+            if not name or name == "<lambda>":
+                continue
+            live = getattr(mod, name, None)
+            if callable(live) and live is not fn:
+                job[slot] = live
+
+
+def load_lib(dotted):
+    """Import an `agentware_lib` module BY ITS OWN NAME and return it.
+
+    The oracle for a PORTED verb (feature 260813 tasks 37..56). `load_cli()`
+    returns the facade, whose namespace holds the monolith plus re-exports of the
+    ported names — good enough to READ a symbol, useless to PATCH one: a
+    ported function reads ITS OWN module globals, so `mock.patch.object(facade,
+    "_KB_MIGRATIONS", …)` rebinds a name nothing consults and the test passes
+    while proving nothing. So a test that patches must address the owning module,
+    and this is the one place that resolution lives.
+
+    Goes through `load_cli()` first, deliberately: the facade is what puts
+    `scripts/` on `sys.path`, so importing it is what makes `agentware_lib`
+    importable at all under a bare `python3 -m unittest` from the repo root.
+    """
+    load_cli()
+    return importlib.import_module(dotted)
 
 
 def run_cli(argv, kdir, stdin_text=None):
@@ -55,6 +655,21 @@ def run_cli(argv, kdir, stdin_text=None):
     dream state never leaks and synthetic-KB audits depend ONLY on KB state. A
     caller that sets AGENTWARE_DREAM explicitly (e.g. the dream tests) is
     respected and its value restored afterward.
+
+    Recursion: several verbs (`eval --record`, `audit`) measure a test pass-rate
+    by SHELLING `python3 -m unittest discover -s tests` in a child process. Their
+    guard against re-entering the suite is the AGENTWARE_NESTED_UNITTEST env var,
+    which only the product sets when IT spawns — so a suite run under any runner
+    never sets it, and the first `--record` test spawns a whole nested suite that
+    also collects `tests/fixtures/` and wedges (observed: >10 min at 0.0% CPU).
+    A process running this fixture is BY DEFINITION already inside a suite run,
+    so the guard is defaulted ON here for the duration of the call, exactly like
+    AGENTWARE_DREAM above: one seam covering every current and future CLI test
+    instead of a per-class setUp each new test must remember (two classes had
+    already missed it). A caller that sets it explicitly is respected and its
+    value restored afterward; the verbs then record `test_pass_rate: None`
+    ("not measured"), which is their documented nested behaviour and what the
+    classes that DID remember the guard already assert.
     """
     mod = load_cli()
     prev = os.environ.get("AGENTWARE_KNOWLEDGE_DIR")
@@ -63,6 +678,9 @@ def run_cli(argv, kdir, stdin_text=None):
     force_dream_off = prev_dream is None
     if force_dream_off:
         os.environ["AGENTWARE_DREAM"] = "0"
+    force_nested = os.environ.get(NESTED_UNITTEST_ENV) is None
+    if force_nested:
+        os.environ[NESTED_UNITTEST_ENV] = "1"
     out, err = io.StringIO(), io.StringIO()
     prev_stdin = sys_stdin = None
     try:
@@ -72,7 +690,17 @@ def run_cli(argv, kdir, stdin_text=None):
             prev_stdin = _sys.stdin
             _sys.stdin = io.StringIO(stdin_text)
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = mod.main(argv)
+            # Through the STRANGLER ROUTER, not straight into legacy `main`
+            # (feature 260813 task 37). The real CLI dispatches every invocation
+            # through `agentware_lib.strangler.dispatch`, so a fixture that calls
+            # `mod.main` directly serves EVERY verb from the monolith regardless
+            # of the allowlist — the suite would then be green on an
+            # implementation production no longer runs, which is the one failure
+            # mode this migration's harness gates exist to prevent. `_strangler`
+            # is the entrypoint's own binding, so this adds no import and no
+            # sys.path assumption; while the allowlist is empty it is
+            # byte-identical to the previous call.
+            code = mod._strangler.dispatch(argv, mod.main)
     finally:
         if sys_stdin is not None:
             sys_stdin.stdin = prev_stdin
@@ -82,6 +710,8 @@ def run_cli(argv, kdir, stdin_text=None):
             os.environ["AGENTWARE_KNOWLEDGE_DIR"] = prev
         if force_dream_off:
             os.environ.pop("AGENTWARE_DREAM", None)
+        if force_nested:
+            os.environ.pop(NESTED_UNITTEST_ENV, None)
     return code, out.getvalue(), err.getvalue()
 
 

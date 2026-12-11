@@ -1,0 +1,4092 @@
+{
+ "schema": "agentware/body-divergence@1",
+ "generated_by": "tests/_body_differ.py --write --donor <donor>",
+ "normalisation": "ast.unparse of the function's body statements joined by newlines, docstring included",
+ "scope": {
+  "local": "scripts/**.py minus agentware_lib/** (agentware_legacy.py stands in for the pre-merge entrypoint)",
+  "donor": "scripts/**.py",
+  "merged": "scripts/**.py plus the extensionless scripts/agentware facade"
+ },
+ "counts": {
+  "shared": 580,
+  "identical": 338,
+  "divergent": 242
+ },
+ "rows": [
+  {
+   "name": "_alerts_kb",
+   "local_chars": 741,
+   "donor_chars": 752,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/alerts.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 752
+  },
+  {
+   "name": "_alerts_loop",
+   "local_chars": 558,
+   "donor_chars": 570,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/alerts.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 570
+  },
+  {
+   "name": "_alerts_unpromoted",
+   "local_chars": 823,
+   "donor_chars": 855,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/alerts.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 855
+  },
+  {
+   "name": "_append_graph_health_metric",
+   "local_chars": 665,
+   "donor_chars": 677,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 677
+  },
+  {
+   "name": "_apply_skill_pin",
+   "local_chars": 2325,
+   "donor_chars": 896,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/skillpin.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2325,
+   "host": "scripts/agentware_lib/retrieval/pinpolicy.py",
+   "floor_chars": 1783,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/pinpolicy.py::_first_qualifying_skill",
+    "scripts/agentware_lib/retrieval/pinpolicy.py::_protected_learning_ids",
+    "scripts/agentware_lib/retrieval/pinpolicy.py::_window_victim",
+    "scripts/agentware_lib/retrieval/pinpolicy.py::_reprotect_learnings"
+   ],
+   "rationale": "Task 99 wave 9: 22 branches in sixty lines -- the densest body left in the lib -- now 6. The four receivers are the four distinct questions that were interleaved, and each is a rule an operator can lose. Drop `_protected_learning_ids` and the pin silently starts evicting the prior problem-and-error context R-RET-03 guarantees is always included, to make room for a procedure -- the wrong trade in exactly the situation where both are needed. Drop `_window_victim` and the repair picks a learning or the pinned skill as its own victim, undoing in one line what the other three receivers exist to protect. `_first_qualifying_skill` keeps the `score > 0` test that is NOT redundant with the threshold: a `pin_floor` of 0.0 makes the threshold 0.0, and without it an entry that matched nothing would be pinned to position 0. `_reprotect_learnings` owns its own preconditions rather than being guarded at the call site, because it is the one place that knows a repair is meaningless without a window. Nothing was dropped, and that is PROVEN: `evidence/task99/recall_boundary.py` drives the pin over eleven window shapes and the before/after capture is byte-identical at 73,728 bytes. The learnings-are-never-evicted POSTCONDITION is asserted directly by `tests/unit/retrieval/test_pinpolicy.py` rather than inferred from the resulting order, including the one case where it cannot hold and the repair must give up."
+  },
+  {
+   "name": "_attach_migrate_structure",
+   "local_chars": 880,
+   "donor_chars": 913,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/attach.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 913
+  },
+  {
+   "name": "_audit_bm25_cache_check",
+   "local_chars": 1136,
+   "donor_chars": 1148,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1148
+  },
+  {
+   "name": "_audit_dream_health_check",
+   "local_chars": 1694,
+   "donor_chars": 1702,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dream.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1702
+  },
+  {
+   "name": "_audit_gate_check",
+   "local_chars": 2178,
+   "donor_chars": 2189,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2189
+  },
+  {
+   "name": "_audit_graph_integrity_check",
+   "local_chars": 1034,
+   "donor_chars": 1064,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1064
+  },
+  {
+   "name": "_audit_mode_b_health_check",
+   "local_chars": 2788,
+   "donor_chars": 2878,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2878
+  },
+  {
+   "name": "_audit_personal_data_check",
+   "local_chars": 584,
+   "donor_chars": 600,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 600
+  },
+  {
+   "name": "_audit_provenance_coverage_check",
+   "local_chars": 1028,
+   "donor_chars": 1049,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1049
+  },
+  {
+   "name": "_audit_steering_lint_check",
+   "local_chars": 543,
+   "donor_chars": 553,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 553
+  },
+  {
+   "name": "_audit_tests_check",
+   "local_chars": 1317,
+   "donor_chars": 1325,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1325
+  },
+  {
+   "name": "_bm25_index",
+   "local_chars": 641,
+   "donor_chars": 649,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bm25.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 649
+  },
+  {
+   "name": "_catalog_skill_names_at_ref",
+   "local_chars": 571,
+   "donor_chars": 583,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/updatecmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 583
+  },
+  {
+   "name": "_copy_skill_tree",
+   "local_chars": 871,
+   "donor_chars": 685,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/skills.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 871,
+   "host": "scripts/agentware_lib/features/skills.py",
+   "floor_chars": 685,
+   "absorbs": [
+    "scripts/agentware_lib/features/skills.py::_validate_skill_dir",
+    "scripts/agentware_lib/features/skills.py::_vet_or_refuse"
+   ],
+   "rationale": "The copy no longer validates inline: the shape check and the tiered skill-vetter verdict are both named boundaries the caller runs first. `_vet_or_refuse` is the one restored during the `skill` port, where calling the danger-scanner directly had bypassed symlink refusal entirely."
+  },
+  {
+   "name": "_cost_record",
+   "local_chars": 249,
+   "donor_chars": 277,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 277
+  },
+  {
+   "name": "_determinism_check",
+   "local_chars": 425,
+   "donor_chars": 453,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 453
+  },
+  {
+   "name": "_determinism_check_at",
+   "local_chars": 611,
+   "donor_chars": 639,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 639
+  },
+  {
+   "name": "_do_add",
+   "local_chars": 1172,
+   "donor_chars": 1190,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1190
+  },
+  {
+   "name": "_dream_cli_path",
+   "local_chars": 118,
+   "donor_chars": 124,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsched.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 124
+  },
+  {
+   "name": "_dream_emit_metric",
+   "local_chars": 1011,
+   "donor_chars": 1018,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamjournal.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1018
+  },
+  {
+   "name": "_dream_health_gate_checks",
+   "local_chars": 4696,
+   "donor_chars": 4854,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4854,
+   "host": "scripts/agentware_lib/features/dreamsteps/stephealthgate.py",
+   "floor_chars": 699,
+   "absorbs": [
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_config",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_cron",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_gitignore",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_identity",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_kb_structure",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_kdir_drift",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_rebase",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_sentinel",
+    "scripts/agentware_lib/features/dreamsteps/stephealthgate.py::_dream_hg_check_templates"
+   ],
+   "rationale": "Task 21 split the dream step module into one file per step; the nine health checks became named helpers in the same file. Logic relocated, not removed."
+  },
+  {
+   "name": "_dream_install_schedule",
+   "local_chars": 2197,
+   "donor_chars": 2264,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsched.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2264
+  },
+  {
+   "name": "_dream_lock_path",
+   "local_chars": 262,
+   "donor_chars": 41,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamgate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 262
+  },
+  {
+   "name": "_dream_render_detect_report",
+   "local_chars": 3599,
+   "donor_chars": 2269,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3599,
+   "host": "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py",
+   "floor_chars": 1425,
+   "absorbs": [
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_dream_render_stale_section",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_dream_render_conflicts_section",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_dream_render_markers_section",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_dream_render_plan_only_section",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_dream_render_drift_section"
+   ],
+   "rationale": "One builder per report SECTION, with the parent holding the section ORDER as a single five-line list. The order IS the report's contract, and keeping it visible is what makes an added or dropped section a one-line reviewable diff."
+  },
+  {
+   "name": "_dream_scheduler_log_path",
+   "local_chars": 528,
+   "donor_chars": 535,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsched.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 535
+  },
+  {
+   "name": "_dream_skip_output",
+   "local_chars": 347,
+   "donor_chars": 353,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamjournal.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 353
+  },
+  {
+   "name": "_dream_step_audit",
+   "local_chars": 1709,
+   "donor_chars": 1606,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1709,
+   "host": "scripts/agentware_lib/features/dreamsteps/stepaudit.py",
+   "floor_chars": 1102,
+   "absorbs": [
+    "scripts/agentware_lib/features/dreamsteps/stepaudit.py::_dream_audit_read_capture",
+    "scripts/agentware_lib/features/dreamsteps/stepaudit.py::_dream_audit_unittest_counts"
+   ],
+   "rationale": "Parsing the captured audit JSON and counting the unittest results are both pure readers over the capture; the step keeps the dispatch and the change-gate."
+  },
+  {
+   "name": "_dream_step_bench_redact",
+   "local_chars": 726,
+   "donor_chars": 752,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 752
+  },
+  {
+   "name": "_dream_step_detect_report",
+   "local_chars": 3828,
+   "donor_chars": 1510,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3828,
+   "host": "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py",
+   "floor_chars": 1907,
+   "absorbs": [
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_iter_feats",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_scan_feature",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_detect_feature_markers",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_detect_plan_only",
+    "scripts/agentware_lib/features/dreamsteps/stepdetectreport.py::_detect_plan_drift"
+   ],
+   "rationale": "Three independent per-feature scans (markers, plan-only, drift) behind one `_scan_feature` record, leaving the parent as the walk plus the tally. Decomposed rather than declared as debt because `dreamsteps` is a task-21 package that carries NO ceiling debt by construction."
+  },
+  {
+   "name": "_dream_step_eval_record",
+   "local_chars": 1268,
+   "donor_chars": 1198,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1268
+  },
+  {
+   "name": "_dream_step_index_rebuild",
+   "local_chars": 798,
+   "donor_chars": 824,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 824
+  },
+  {
+   "name": "_dream_step_kb_git",
+   "local_chars": 1604,
+   "donor_chars": 1653,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1653
+  },
+  {
+   "name": "_dream_step_kb_pull",
+   "local_chars": 3833,
+   "donor_chars": 3711,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamsteps.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3833,
+   "host": "scripts/agentware_lib/features/dreamsteps/stepkbpull.py",
+   "floor_chars": 1366,
+   "absorbs": [
+    "scripts/agentware_lib/features/dreamsteps/stepkbpull.py::_dream_pull_resolve_derived",
+    "scripts/agentware_lib/features/dreamsteps/stepkbpull.py::_dream_pull_skip_reason",
+    "scripts/agentware_lib/features/dreamsteps/stepkbpull.py::_dream_pull_ok",
+    "scripts/agentware_lib/features/dreamsteps/stepkbpull.py::_dream_pull_offline_reason",
+    "scripts/agentware_lib/features/dreamsteps/stepkbpull.py::_dream_pull_head_sha"
+   ],
+   "rationale": "Each precondition that can SKIP the pull became its own named reason function, so the step reads as the sequence of reasons it can decline. The derived-file reconcile is the one that mutates and is named separately for that reason."
+  },
+  {
+   "name": "_embed_corpus_vectors",
+   "local_chars": 1311,
+   "donor_chars": 1337,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/hybrid.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1337
+  },
+  {
+   "name": "_ensure_integration_branch",
+   "local_chars": 352,
+   "donor_chars": 359,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanoutmq.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 359
+  },
+  {
+   "name": "_ensure_kb_gitignore",
+   "local_chars": 1546,
+   "donor_chars": 1254,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/kblayout.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1546,
+   "host": "scripts/agentware_lib/core/kblayout.py",
+   "floor_chars": 1425,
+   "absorbs": [
+    "scripts/agentware_lib/core/kblayout.py::_gitignore_rule_line"
+   ],
+   "rationale": "Rendering one normalized rule line is shared between the scaffold and the append-if-missing path, so the two cannot disagree about whether a rule already exists."
+  },
+  {
+   "name": "_entry_doc_text",
+   "local_chars": 528,
+   "donor_chars": 519,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/corpus.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 528
+  },
+  {
+   "name": "_extract_head_cli",
+   "local_chars": 814,
+   "donor_chars": 1588,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/regressiongate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1588
+  },
+  {
+   "name": "_failure_marker_tally",
+   "local_chars": 561,
+   "donor_chars": 1220,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/failureladder.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1220,
+   "host": "scripts/agentware_lib/ops/failureladder.py",
+   "floor_chars": 963,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/worklog.py::scan_worklog_markers"
+   ],
+   "rationale": "It re-implemented the scan loop so the per-kind tally could count what the gate counts, which is exactly the coupling that guarantees drift -- and it HAD drifted, missing both WAIVED and cross-category refs. Delegating to the same primitive is what makes 'the tally agrees with the gate' a property of the code rather than a comment."
+  },
+  {
+   "name": "_fanout_dir",
+   "local_chars": 441,
+   "donor_chars": 448,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanout.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 448
+  },
+  {
+   "name": "_fanout_provision_lane",
+   "local_chars": 2236,
+   "donor_chars": 2248,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanout.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2248
+  },
+  {
+   "name": "_finalize_record",
+   "local_chars": 102,
+   "donor_chars": 116,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 116
+  },
+  {
+   "name": "_gate1_content_lint",
+   "local_chars": 740,
+   "donor_chars": 750,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/releasegate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 750
+  },
+  {
+   "name": "_gate2_full",
+   "local_chars": 2037,
+   "donor_chars": 2113,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/releasegate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2113
+  },
+  {
+   "name": "_gate2_lite_gold_fixture",
+   "local_chars": 1209,
+   "donor_chars": 1275,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/releasegate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1275
+  },
+  {
+   "name": "_gate3_reliability_delta",
+   "local_chars": 1256,
+   "donor_chars": 1264,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/releasegate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1264
+  },
+  {
+   "name": "_git",
+   "local_chars": 1309,
+   "donor_chars": 626,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/gitio.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1309
+  },
+  {
+   "name": "_git_capture",
+   "local_chars": 306,
+   "donor_chars": 312,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/gitio.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 312
+  },
+  {
+   "name": "_ingest_emit_metric",
+   "local_chars": 596,
+   "donor_chars": 602,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/curation.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 602
+  },
+  {
+   "name": "_ingest_extract_body",
+   "local_chars": 546,
+   "donor_chars": 558,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/curation.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 558
+  },
+  {
+   "name": "_ingest_register",
+   "local_chars": 1465,
+   "donor_chars": 1501,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/curation.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1501
+  },
+  {
+   "name": "_install_merge_policy",
+   "local_chars": 631,
+   "donor_chars": 649,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanout.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 649
+  },
+  {
+   "name": "_is_derived_rel",
+   "local_chars": 573,
+   "donor_chars": 579,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/staging.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 579
+  },
+  {
+   "name": "_is_promoted",
+   "local_chars": 982,
+   "donor_chars": 746,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/worklog.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 982
+  },
+  {
+   "name": "_lane_outcome",
+   "local_chars": 1594,
+   "donor_chars": 1587,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanout.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1594
+  },
+  {
+   "name": "_lane_repo_args",
+   "local_chars": 478,
+   "donor_chars": 492,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanoutmq.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 492
+  },
+  {
+   "name": "_load_plan_for_edit",
+   "local_chars": 664,
+   "donor_chars": 674,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planauthor.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 674
+  },
+  {
+   "name": "_loop_analytics_for_feature",
+   "local_chars": 4291,
+   "donor_chars": 4358,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loopanalytics.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4358,
+   "host": "scripts/agentware_lib/ops/loopanalytics.py",
+   "floor_chars": 1831,
+   "absorbs": [
+    "scripts/agentware_lib/ops/loopanalytics.py::_fold_loop_events",
+    "scripts/agentware_lib/ops/loopanalytics.py::_fold_main_event",
+    "scripts/agentware_lib/ops/loopanalytics.py::_iteration_metrics",
+    "scripts/agentware_lib/ops/loopanalytics.py::_self_heal_count",
+    "scripts/agentware_lib/ops/loopanalytics.py::_terminal_latency_s"
+   ],
+   "rationale": "The widest body left in the loop domain (43 branches / 128 lines) and the one whose decisions were least visible: it was reached only through `derive_loop_analytics`, whose callers read six of its sixteen output keys. The split follows the obligations. `_fold_loop_events` is the ONE pass over the emission channel, and its every isinstance guard is a coercion of a line written by a shell script -- a non-numeric `phase_wall_s` contributes zero rather than raising. `_fold_main_event` carries the rule the three overlapping phase counters make load-bearing: only main-phase events reach the burndown, `tasks_remaining` is LAST-WINS (a repeated observation of one quantity) while `tasks_done_delta` is SUMMED (an increment), and an event with no usable iteration is dropped rather than filed under a default. `_iteration_metrics` holds the terminal-first / fold-second precedence every number here needs, because a killed run has no terminal event, plus the non-positive rejection without which a zero `iterations_used` divides by zero. `_self_heal_count` recovers the count as the MAX and not the sum -- each event reports the RUNNING TOTAL, so summing multiplies one heal by the iterations that saw it -- and keys its fallback on `is None` so a terminal ZERO still wins. Parent 43/128 -> 5/47. Pinned by `FoldMainEventTest`, `FoldLoopEventsTest`, `IterationMetricsTest`, `SelfHealTest`, `TerminalLatencyTest` and `AnalyticsForFeatureTest` in `tests/unit/ops/test_loopanalytics.py`, the module's first owning test file."
+  },
+  {
+   "name": "_loop_health_context_check",
+   "local_chars": 1285,
+   "donor_chars": 1307,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loophealth.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1307
+  },
+  {
+   "name": "_loop_health_dup_check",
+   "local_chars": 1722,
+   "donor_chars": 1747,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loophealth.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1747,
+   "host": "scripts/agentware_lib/ops/loophealth.py",
+   "floor_chars": 1191,
+   "absorbs": [
+    "scripts/agentware_lib/ops/loophealth.py::_dup_scope_sessions",
+    "scripts/agentware_lib/ops/loophealth.py::_dup_signature_counts",
+    "scripts/agentware_lib/ops/loophealth.py::_dup_worst_offender",
+    "scripts/agentware_lib/ops/loophealth.py::_dup_status"
+   ],
+   "rationale": "The dead-loop detector (R-FAIL-04), and the one check in this module whose false positives were observed in production: a broad substring match once folded a single chatty session into EVERY feature's count and made 100% of runs read `critical`. Both halves of the fix were buried in the sixteen branches and are now named. `_dup_scope_sessions` keeps the DOMINANT-feature filter, including the part that matters most -- an index that filters EMPTY stays empty, because re-widening it is exactly how the false-critical returned -- while `None` (no index supplied) is passed through untouched, since the trace resolves its own scope then. `_dup_signature_counts` keeps the (session, iteration, tool, args) signature that makes `critical` mean \"stuck repeating one call\" rather than \"long-lived feature\". `_dup_worst_offender` is strictly-greater, so the EARLIEST of any tied offenders wins and the report is reproducible across runs. `_dup_status` is the three ordered tiers, with the at-risk tier still DERIVED from the threshold by the caller so the two cannot be configured into disagreeing. Parent 16 -> 4. Pinned by `DupSignatureTest`, `DupOffenderTest`, `DupStatusTest` and `DupScopeTest` in `tests/unit/ops/test_loophealth.py`, whose `test_a_foreign_session_cannot_supply_this_features_offender` puts the tree's WORST raw repeat count in a FOREIGN session, so a filter that did not run is visible in the offender's NAME and not only in a count."
+  },
+  {
+   "name": "_loop_health_for_feature",
+   "local_chars": 1664,
+   "donor_chars": 1679,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loophealth.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1679
+  },
+  {
+   "name": "_main_tooluse_token_shares",
+   "local_chars": 281,
+   "donor_chars": 309,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/looptrace.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 309
+  },
+  {
+   "name": "_mcp_tool_definitions",
+   "local_chars": 1627,
+   "donor_chars": 1628,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/mcp.py"
+   ],
+   "adjudication": "superseded",
+   "winner_chars": 1628,
+   "floor_chars": 1627,
+   "rationale": "The same 10000 -> 1500 decision, seen from the SCHEMA side: this function declares the `default` the MCP client shows its user. It is pinned as its own row because the schema and the handler are two places one default has to agree with itself, and a length proxy would let either drift."
+  },
+  {
+   "name": "_mcp_tool_query",
+   "local_chars": 571,
+   "donor_chars": 501,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/mcp.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 571
+  },
+  {
+   "name": "_mcp_tool_recall",
+   "local_chars": 959,
+   "donor_chars": 974,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/mcp.py"
+   ],
+   "adjudication": "superseded",
+   "winner_chars": 974,
+   "floor_chars": 973,
+   "rationale": "One character, and it is a decision: the donor defaults the MCP recall `token_budget` to 10000, this tree to 1500, matching the CLI's own recall default (the surface-union adjudication picked local). An MCP tool that injects nearly seven times the CLI's budget is the same context bloat recall exists to prevent, and the two front doors disagreeing on it is worse than either value."
+  },
+  {
+   "name": "_mq_integrate_kb",
+   "local_chars": 2452,
+   "donor_chars": 2489,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanoutmq.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2489
+  },
+  {
+   "name": "_mq_integrate_package",
+   "local_chars": 1573,
+   "donor_chars": 1581,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanoutmq.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1581
+  },
+  {
+   "name": "_package_files",
+   "local_chars": 1185,
+   "donor_chars": 1192,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/privacy.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1192
+  },
+  {
+   "name": "_parse_dream",
+   "local_chars": 501,
+   "donor_chars": 515,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 515
+  },
+  {
+   "name": "_parse_dream_max_runtime",
+   "local_chars": 795,
+   "donor_chars": 802,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 802
+  },
+  {
+   "name": "_parse_dream_strict",
+   "local_chars": 220,
+   "donor_chars": 234,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 234
+  },
+  {
+   "name": "_parse_local",
+   "local_chars": 444,
+   "donor_chars": 451,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 451
+  },
+  {
+   "name": "_parse_local_strict",
+   "local_chars": 177,
+   "donor_chars": 184,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 184
+  },
+  {
+   "name": "_pinned_ref",
+   "local_chars": 206,
+   "donor_chars": 212,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/skills.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 212
+  },
+  {
+   "name": "_plan_skeleton",
+   "local_chars": 4549,
+   "donor_chars": 2413,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planauthor.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4549,
+   "host": "scripts/agentware_lib/ops/planauthor/plannew.py",
+   "floor_chars": 2707,
+   "absorbs": [
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_skeleton_provenance_block",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_skeleton_identity_block",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_skeleton_target_block",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_skeleton_warning_block",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_skeleton_context_body",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_skeleton_tasks_block",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_skeleton_premises_block"
+   ],
+   "rationale": "Task 39 landed the UNION skeleton (this tree's workorder provenance, `> Status: draft`, the target/context/task seeds and the `## Premises` stub, PLUS the donor's org `> Team:` stamp). At 142 lines / 14 branches it arrived over the 120/12 per-function cap in a module carrying no debt rows, so each `## Section` body became a named `_skeleton_*` builder and the parent kept the template assembly. Output proved byte-identical to the monolith on both the flat and the fully-featured paths, with org mode differing by exactly the one `> Team:` line."
+  },
+  {
+   "name": "_print_stale_report",
+   "local_chars": 1126,
+   "donor_chars": 797,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/freshness.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1126,
+   "host": "scripts/agentware_lib/ops/freshness.py",
+   "floor_chars": 797,
+   "absorbs": [
+    "scripts/agentware_lib/ops/freshness.py::_superseded_report_rows"
+   ],
+   "rationale": "The supersede section builds its rows from the relation graph rather than from the stale scan, so it is a separate derivation the printer consumes. It was itself restored during the `audit` port after going missing."
+  },
+  {
+   "name": "_read_entry_body",
+   "local_chars": 512,
+   "donor_chars": 524,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/corpus.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 524
+  },
+  {
+   "name": "_read_metrics_jsonl",
+   "local_chars": 1177,
+   "donor_chars": 1205,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1205
+  },
+  {
+   "name": "_record_and_gate",
+   "local_chars": 1315,
+   "donor_chars": 1339,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/regressiongate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1339
+  },
+  {
+   "name": "_record_test_passrate_detail",
+   "local_chars": 1440,
+   "donor_chars": 1452,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1452
+  },
+  {
+   "name": "_render_learning",
+   "local_chars": 906,
+   "donor_chars": 918,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/curation.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 918
+  },
+  {
+   "name": "_run_acr_gate",
+   "local_chars": 1998,
+   "donor_chars": 2034,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/evalcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2034
+  },
+  {
+   "name": "_run_gold_fixture_suite",
+   "local_chars": 3079,
+   "donor_chars": 3213,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/evalcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3213,
+   "host": "scripts/agentware_lib/retrieval/evalcmd.py",
+   "floor_chars": 1380,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/evalsuites.py::validate_scoring_args",
+    "scripts/agentware_lib/retrieval/evalsuites.py::print_gold_fixture_report",
+    "scripts/agentware_lib/retrieval/evalsuites.py::print_recorded_line"
+   ],
+   "rationale": "Task 99 wave 10: 13 branches -> 5, through the same three receivers as its longmemeval sibling. `validate_scoring_args` returns the RESOLVED `as_of` rather than a bare verdict, which is the point of the split: the default and the validation are ONE decision, and a caller that got back only 'valid' would re-derive the date -- which is how two arms of one command end up scoring at two different dates. `print_recorded_line` is named because it is now the SINGLE copy of a line four reports print; four copies drift. The report keeps the corpus FINGERPRINT that no other report prints, because the corpus ships frozen and a fingerprint that moved means the fixture moved, not that the operator's KB grew. Pinned by `tests/unit/retrieval/test_evalsuites.py`."
+  },
+  {
+   "name": "_run_longmemeval_suite",
+   "local_chars": 3993,
+   "donor_chars": 4114,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/evalcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4114,
+   "host": "scripts/agentware_lib/retrieval/evalcmd.py",
+   "floor_chars": 1347,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/evalsuites.py::validate_lme_args",
+    "scripts/agentware_lib/retrieval/evalsuites.py::record_and_gate_suite",
+    "scripts/agentware_lib/retrieval/evalsuites.py::print_longmemeval_report"
+   ],
+   "rationale": "Task 99 wave 10: 18 branches -> 4. The body was three obligations stacked in one function -- validate, record and gate, report -- and the middle one was a HAND-COPY of the gold-fixture suite's, differing in exactly one character sequence (the suite name stamped on the gate). It is a parameter now, so the two suites cannot drift apart in what they record. `validate_lme_args` is named individually because its four refusals have an ORDER that is a contract -- dataset, then --top-k, then --as-of, then --limit -- and an invocation can be wrong in several ways at once, so which message it gets is what an operator debugs against. What did NOT move is the except-chain: this suite catches (ValueError, OSError, JSONDecodeError) because it reads an OPERATOR-SUPPLIED dataset file, while the gold-fixture arm catches only ValueError. Lifting 'the guards' into one shared helper would collapse that, and the only input separating them is an OSError from the frozen scorer. Pinned by `tests/unit/retrieval/test_evalcmd.py`."
+  },
+  {
+   "name": "_session_matched_features",
+   "local_chars": 756,
+   "donor_chars": 798,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 798
+  },
+  {
+   "name": "_teardown_blocker",
+   "local_chars": 778,
+   "donor_chars": 804,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanoutmq.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 804
+  },
+  {
+   "name": "_tool_fields",
+   "local_chars": 1693,
+   "donor_chars": 1688,
+   "winner": "local",
+   "local_sites": [
+    "scripts/hooks/codex-stream.py"
+   ],
+   "donor_sites": [
+    "scripts/hooks/codex-stream.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1693
+  },
+  {
+   "name": "_trace_iteration_windows",
+   "local_chars": 538,
+   "donor_chars": 553,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/looptrace.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 553
+  },
+  {
+   "name": "_trace_session_dirs",
+   "local_chars": 635,
+   "donor_chars": 663,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/looptrace.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 663
+  },
+  {
+   "name": "_trace_steps_for_session",
+   "local_chars": 554,
+   "donor_chars": 582,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/looptrace.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 582
+  },
+  {
+   "name": "_trace_steps_for_session_uncached",
+   "local_chars": 3061,
+   "donor_chars": 3089,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/looptrace.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3089,
+   "host": "scripts/agentware_lib/ops/looptrace.py",
+   "floor_chars": 792,
+   "absorbs": [
+    "scripts/agentware_lib/ops/looptrace.py::_iter_main_jsonl_objects",
+    "scripts/agentware_lib/ops/looptrace.py::_iter_main_assistant_tooluse",
+    "scripts/agentware_lib/ops/looptrace.py::_read_live_rows",
+    "scripts/agentware_lib/ops/looptrace.py::_steps_from_live_rows",
+    "scripts/agentware_lib/ops/looptrace.py::_steps_from_main_transcript",
+    "scripts/agentware_lib/ops/looptrace.py::_attach_step_tokens",
+    "scripts/agentware_lib/ops/looptrace.py::_attach_step_durations"
+   ],
+   "rationale": "Five sequential stages fused into one 33-branch body, with the result that its ONE genuine decision -- live.jsonl is primary, main.jsonl is the fallback -- was invisible among them. Each stage owns a failure domain the others do not: `_read_live_rows` is tolerant of CONTENT and strict about ACCESS (an OSError mid-walk discards the PARTIAL read, because a prefix is indistinguishable from a short session and would suppress the fallback with half a stream); `_steps_from_main_transcript` produces steps with no result and a neutral status, since the transcript records what was CALLED and nothing about how it went; `_attach_step_tokens` credits a share only when index AND name agree, so drift between two recordings of one run yields None rather than a plausible number from the wrong call; `_attach_step_durations` discards a NEGATIVE delta, because two unsynchronised clocks can order two steps backwards and that is a measurement error, not a fast call. The fallback arm's main.jsonl decode was a near-verbatim COPY of the token-share reader's, same eight guards in the same order, and is now the one lazy generator both use: `_iter_main_jsonl_objects` owns the LINE (open, blank, decode, mapping guard) and `_iter_main_assistant_tooluse` the TURN (assistant discriminator, content-is-a-list, tool_use item filter, timestamp normalisation). A turn with no tool_use item is not yielded, which is the SAME behaviour both callers already had, written twice. The token-share read is deliberately kept FIRST, ahead of the live read, because that order is what the shared read cache sees. Parent 33 -> 1. Pinned by `LiveRowsTest`, `MainFallbackStepsTest`, `StepTokenAlignmentTest`, `StepDurationTest` and `SessionStepsTest` in `tests/unit/ops/test_looptrace.py`."
+  },
+  {
+   "name": "acr",
+   "local_chars": 524,
+   "donor_chars": 572,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/acr.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 572
+  },
+  {
+   "name": "active_recall_strategy",
+   "local_chars": 1367,
+   "donor_chars": 1387,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1387
+  },
+  {
+   "name": "aggregate_metrics",
+   "local_chars": 644,
+   "donor_chars": 686,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 686
+  },
+  {
+   "name": "answer_age_days",
+   "local_chars": 825,
+   "donor_chars": 873,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/acr.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 873
+  },
+  {
+   "name": "apply_pricing",
+   "local_chars": 2594,
+   "donor_chars": 2692,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2692,
+   "host": "scripts/agentware_lib/ops/metrics/metricspricing.py",
+   "floor_chars": 1482,
+   "absorbs": [
+    "scripts/agentware_lib/ops/metrics/metricspricing.py::_price_row_models",
+    "scripts/agentware_lib/ops/metrics/metricspricing.py::_flag_cost_anomalies",
+    "scripts/agentware_lib/ops/metrics/metricspricing.py::_rollup_bucket"
+   ],
+   "rationale": "One body carried four obligations over two collections: price a row's models, fold three rollups that each wrote their own get-or-create, finalize them, and then walk the days looking for a cost spike. The anomaly walk is the clearest case -- it shares nothing with the pricing pass but the by_day dict, it runs AFTER the finalize pass on purpose (it compares the ROUNDED day costs the report shows), and that ordering was a comment in the middle of a 85-line body rather than a named boundary. The three identical finalize loops collapsed into one loop over the three rollups in the same change. 16 branches -> 7."
+  },
+  {
+   "name": "attach_conformance_report",
+   "local_chars": 1825,
+   "donor_chars": 1827,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/attach.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1827
+  },
+  {
+   "name": "bm25_cache_is_fresh",
+   "local_chars": 1268,
+   "donor_chars": 1237,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bm25.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1268
+  },
+  {
+   "name": "bm25_positive_scores",
+   "local_chars": 1296,
+   "donor_chars": 1312,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bm25.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1312
+  },
+  {
+   "name": "build_adjacency",
+   "local_chars": 947,
+   "donor_chars": 950,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/graph.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 950
+  },
+  {
+   "name": "build_bm25_cache",
+   "local_chars": 1259,
+   "donor_chars": 1201,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bm25.py"
+   ],
+   "adjudication": "superseded",
+   "winner_chars": 1259,
+   "floor_chars": 1255,
+   "rationale": "Task 24 adjudicated the cache freshness key: the whole-corpus content FINGERPRINT is the authority and the monotonic `generation` counter is retired, because a counter only orders ONE writer's writes and an index arriving from a pull, a restored backup or a teammate's shard carries an unrelated sequence. The replacement body stamps `fingerprint` + `stat_signature` instead of `generation` and is 4 chars shorter for it. The row now ratchets against the replacement."
+  },
+  {
+   "name": "build_entry_frontmatter",
+   "local_chars": 531,
+   "donor_chars": 1067,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/frontmatter.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1067
+  },
+  {
+   "name": "build_index_from_frontmatter",
+   "local_chars": 1407,
+   "donor_chars": 1884,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1884,
+   "host": "scripts/agentware_lib/knowledge/index/indexrebuild.py",
+   "floor_chars": 1302,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/index/indexrebuild.py::_frontmatter_row",
+    "scripts/agentware_lib/knowledge/index/indexrebuild.py::_entry_title_summary",
+    "scripts/agentware_lib/knowledge/index/indexrebuild.py::_apply_org_facet"
+   ],
+   "rationale": "Task 21 split the index module into read/write/rebuild and task 22 added duplicate-id dedup; the per-row build moved to _frontmatter_row and its two helpers."
+  },
+  {
+   "name": "build_parser",
+   "local_chars": 67081,
+   "donor_chars": 399,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/cli.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 67081,
+   "host": "scripts/agentware_lib/cli.py",
+   "floor_chars": 399,
+   "absorbs": [
+    "scripts/agentware_lib/cli.py::register_whereami",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_pointer_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_org_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_kbgit_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_retrieval_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_kb_mode_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_cli_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_provenance_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::_register_dream_flags",
+    "scripts/agentware_lib/features/configcmd/cfgmain.py::register_config",
+    "scripts/agentware_lib/features/configcmd/cfgports.py::register_ported_setting_flags",
+    "scripts/agentware_lib/features/curationcmd.py::register_learn",
+    "scripts/agentware_lib/features/curationcmd.py::register_decide",
+    "scripts/agentware_lib/features/dream.py::register_dream",
+    "scripts/agentware_lib/features/fanoutmq/mqteardown.py::register_fanout",
+    "scripts/agentware_lib/features/graphdag/graphcmd.py::register_graph",
+    "scripts/agentware_lib/features/graphdag/graphcmd.py::_register_graph_execution",
+    "scripts/agentware_lib/features/indexcmd.py::register_index",
+    "scripts/agentware_lib/features/mcp.py::register_mcp",
+    "scripts/agentware_lib/features/migratecmd.py::register_migrate",
+    "scripts/agentware_lib/features/proposals/proposalpromote.py::register_skill",
+    "scripts/agentware_lib/features/proposals/proposalpromote.py::_register_skill_cache",
+    "scripts/agentware_lib/features/proposals/proposalpromote.py::_register_skill_lifecycle",
+    "scripts/agentware_lib/features/setupcmd.py::register_init",
+    "scripts/agentware_lib/features/setupcmd.py::register_profile",
+    "scripts/agentware_lib/features/trustcmd.py::register_trust",
+    "scripts/agentware_lib/features/updatecmd.py::register_update",
+    "scripts/agentware_lib/knowledge/attach.py::register_attach",
+    "scripts/agentware_lib/knowledge/curation/curationfeatures.py::register_features",
+    "scripts/agentware_lib/knowledge/curation/curationingest.py::register_ingest",
+    "scripts/agentware_lib/knowledge/graph.py::register_query",
+    "scripts/agentware_lib/knowledge/relatecmd.py::register_relate",
+    "scripts/agentware_lib/knowledge/worklog.py::register_worklog",
+    "scripts/agentware_lib/ops/audit.py::register_audit",
+    "scripts/agentware_lib/ops/checkupcmd.py::register_checkup",
+    "scripts/agentware_lib/ops/fleet/fleetreport.py::register_fleet",
+    "scripts/agentware_lib/ops/fleet/fleetshard.py::register_fleet_emit",
+    "scripts/agentware_lib/ops/fleet/fleettemplates.py::register_templates",
+    "scripts/agentware_lib/ops/kbsync.py::register_kb_git",
+    "scripts/agentware_lib/ops/metricscmd.py::register_metrics",
+    "scripts/agentware_lib/ops/metricscmd.py::register_dashboard",
+    "scripts/agentware_lib/ops/orglint.py::register_org",
+    "scripts/agentware_lib/ops/planauthor/planedit.py::_register_plan_lint",
+    "scripts/agentware_lib/ops/planauthor/planedit.py::_register_plan_premises",
+    "scripts/agentware_lib/ops/planauthor/planedit.py::_register_plan_new",
+    "scripts/agentware_lib/ops/planauthor/planedit.py::_register_plan_edit",
+    "scripts/agentware_lib/ops/planauthor/planedit.py::_register_plan_state",
+    "scripts/agentware_lib/ops/planauthor/planedit.py::_register_plan_tdirs",
+    "scripts/agentware_lib/ops/planauthor/planedit.py::register_plan",
+    "scripts/agentware_lib/ops/planauthor/workstamp.py::register_work",
+    "scripts/agentware_lib/ops/prefercmd.py::register_prefer",
+    "scripts/agentware_lib/ops/prefercmd.py::_register_prefer_capture",
+    "scripts/agentware_lib/ops/prefercmd.py::_register_prefer_manage",
+    "scripts/agentware_lib/ops/prefercmd.py::_register_prefer_producers",
+    "scripts/agentware_lib/ops/releasegate.py::register_gate",
+    "scripts/agentware_lib/ops/releasepreflight.py::register_release",
+    "scripts/agentware_lib/ops/reviewaudit.py::register_review",
+    "scripts/agentware_lib/ops/reviewremediate.py::register_remediate",
+    "scripts/agentware_lib/ops/reviewreport.py::register_review_report",
+    "scripts/agentware_lib/ops/steering.py::register_steering",
+    "scripts/agentware_lib/ops/team.py::register_team",
+    "scripts/agentware_lib/ops/tickcmd.py::register_builtin_tick_jobs",
+    "scripts/agentware_lib/ops/tickcmd.py::register_tick",
+    "scripts/agentware_lib/retrieval/bench/benchcmd.py::register_bench",
+    "scripts/agentware_lib/retrieval/evalcmd.py::register_eval",
+    "scripts/agentware_lib/retrieval/recallcmd.py::register_recall"
+   ],
+   "rationale": "The monolith built the whole CLI in ONE `build_parser`; the lib's `assemble_parser` walks the verb rows agentware_lib.verbs DISCOVERS and each verb owns its own registrar. The maintenance protocol above said to append each registrar as it ported, and while the monolith's 65k-char body was still present it paid the floor by itself, so a missing row cost nothing and the list stopped at task 38. This is that list completed -- all 44, read from the per-module `__verbs__` declarations (task 70), so it cannot drift from what runs."
+  },
+  {
+   "name": "build_recall_payload",
+   "local_chars": 2062,
+   "donor_chars": 2660,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/recallcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2660,
+   "host": "scripts/agentware_lib/retrieval/recallcmd.py",
+   "floor_chars": 2036,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/recallcmd.py::_budget_walk",
+    "scripts/agentware_lib/retrieval/recallcmd.py::_team_scope_block"
+   ],
+   "rationale": "Task 99 wave 9: 14 branches -> 5. `_budget_walk` carries INV-5, the single most losable property in the module: an entry that does not fit is SKIPPED and the walk continues, so a smaller lower-ranked entry still lands. A `break` reads identically and passes every test whose oversized entry happens to rank last, which is why the fixtures put one in the middle. It also owns the pointers-only overflow contract and the additive-only provenance keys -- both shapes the loop parses. `_team_scope_block` is the ONE definition of 'org mode is in play here'; written inline it was a five-operand disjunction, and a caller testing four of the five would publish the scope block for some invocations and not others. Byte-identical across the wave's twelve payload-boundary rows."
+  },
+  {
+   "name": "build_session_index",
+   "local_chars": 1303,
+   "donor_chars": 1331,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1331
+  },
+  {
+   "name": "build_stale_report",
+   "local_chars": 587,
+   "donor_chars": 536,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/freshness.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 587
+  },
+  {
+   "name": "build_vector_cache",
+   "local_chars": 2157,
+   "donor_chars": 2165,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/vectorcache.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2165,
+   "host": "scripts/agentware_lib/retrieval/vectorcache.py",
+   "floor_chars": 1911,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/vectorcache.py::_plan_vector_reuse",
+    "scripts/agentware_lib/retrieval/vectorcache.py::_assemble_vectors"
+   ],
+   "rationale": "Task 99 wave 9: 14 branches -> 5. Three sequential phases with one artifact each -- PLAN what to reuse, EMBED what is left, ASSEMBLE the file -- and only the middle one stayed inline, because it is the only phase that can fail on somebody ELSE's contract and the count check belongs next to the call that asked. `_plan_vector_reuse` holds the reuse rule (id AND content fingerprint AND stored shape) and its distrust of the cache file, which is JSON on disk that anything may have rewritten: a malformed row must re-embed rather than raise. `_assemble_vectors` holds the one-dimension-per-cache invariant and the error that NAMES the drifting entry -- a cache mixing two widths scores half the corpus meaninglessly, and silently. Pinned by `tests/unit/retrieval/test_vectorcache.py`, whose stand-in backend breaks its contract in both directions because no real one can be relied on to."
+  },
+  {
+   "name": "build_work_corpus",
+   "local_chars": 1195,
+   "donor_chars": 2040,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/corpus.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2040,
+   "host": "scripts/agentware_lib/retrieval/workcorpus.py",
+   "floor_chars": 1195,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/workcorpus.py::_build_work_corpus_uncached",
+    "scripts/agentware_lib/retrieval/workcorpus.py::_work_corpus_stat_digest",
+    "scripts/agentware_lib/retrieval/workcorpus.py::_load_work_corpus_cache",
+    "scripts/agentware_lib/retrieval/workcorpus.py::_write_work_corpus_cache",
+    "scripts/agentware_lib/retrieval/workcorpus.py::_read_work_text",
+    "scripts/agentware_lib/retrieval/workcorpus.py::_work_status_multiplier"
+   ],
+   "rationale": "The donor's version is one inlined body that calls no helper at all; this tree's is the same capability split into a named family in its own module, so the parent is the cache-or-build decision and nothing else. The split is what makes the stat short-circuit testable in isolation -- a warm work-scope recall must read ZERO work bodies, which is an assertion you cannot write against an inlined body."
+  },
+  {
+   "name": "cmd_audit",
+   "local_chars": 2754,
+   "donor_chars": 2138,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2754,
+   "host": "scripts/agentware_lib/ops/audit.py",
+   "floor_chars": 1077,
+   "absorbs": [
+    "scripts/agentware_lib/ops/audit.py::_audit_stale_section",
+    "scripts/agentware_lib/ops/audit.py::_print_stale_section",
+    "scripts/agentware_lib/ops/audit.py::_audit_index_checks",
+    "scripts/agentware_lib/ops/audit.py::_audit_json_payload",
+    "scripts/agentware_lib/ops/audit.py::_audit_print_text"
+   ],
+   "rationale": "The staleness half of the audit -- deciding whether to run the stale scan and how to render it -- became a computing half (`_audit_stale_section`) and a rendering half (`_print_stale_section`) at task 56. Wave 17 finished the same split: the flat check LITERAL moved to `_audit_index_checks` and the two renderers to `_audit_json_payload` / `_audit_print_text`, leaving the parent as load-outcome dispatch. The checks list is a flat literal, so a dropped line there is an absent check and not an error -- that is exactly what happened to the package-version check once, and it is why the literal is a named receiver with its own owning unit test asserting the thirteen names in report order, rather than a loop over a table. 13 branches -> 6."
+  },
+  {
+   "name": "cmd_bench",
+   "local_chars": 261,
+   "donor_chars": 279,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bench.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 279
+  },
+  {
+   "name": "cmd_bench_redact",
+   "local_chars": 1303,
+   "donor_chars": 1348,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bench.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1348
+  },
+  {
+   "name": "cmd_bench_swe",
+   "local_chars": 4018,
+   "donor_chars": 4055,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bench.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4055,
+   "host": "scripts/agentware_lib/retrieval/bench/benchswe.py",
+   "floor_chars": 1410,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::_print_swe_dry_run",
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::_run_swe_arm",
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::_run_swe_task",
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::_print_swe_report"
+   ],
+   "rationale": "Task 99 wave 10: 20 branches / 119 lines -> 8 / 51. The live arm was a TRIPLE-NESTED loop, and its nesting order is the measurement design rather than an accident: the pass RATE is per SEED (one number per full sweep of the suite) while turns and tokens are averaged over every individual RUN. Collapsing the two levels produces a number that looks like a pass rate and is not one, which is what `swe_aggregate_seeds` then reports a spread over -- so `_run_swe_arm` and `_run_swe_task` are named separately, at exactly that boundary. `_run_swe_task` also holds the two degradations the benchmark depends on: an agent that TIMES OUT and one whose binary is missing both score zero turns and are then GRADED ANYWAY, because an abstain task passes by leaving the repo alone and swallowing the run would drop it from the denominator. `_print_swe_report` prints its delta on `is not None`, so a delta of exactly 0.0 -- the most interesting NEGATIVE result this benchmark produces -- is not dropped as falsy. Pinned by `tests/unit/retrieval/test_benchswe.py`, which injects the spawn at the module's own `subprocess` name rather than patching the real module (that would also redirect `ledger.git_info()`, three statements later and OUTSIDE the try)."
+  },
+  {
+   "name": "cmd_config",
+   "local_chars": 18956,
+   "donor_chars": 19172,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/configcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 19172,
+   "host": "scripts/agentware_lib/features/configcmd/cfgmain.py",
+   "floor_chars": 720,
+   "absorbs": [
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_cli_only",
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_dream_max_runtime_only",
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_dream_only",
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_dream_schedule_only",
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_set_cli",
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_set_dream",
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_set_dream_max_runtime",
+    "scripts/agentware_lib/features/configcmd/cfgdream.py::_set_dream_schedule",
+    "scripts/agentware_lib/features/configcmd/cfgidentity.py::_record_onboarding",
+    "scripts/agentware_lib/features/configcmd/cfgidentity.py::_set_knowledge_dir",
+    "scripts/agentware_lib/features/configcmd/cfgidentity.py::_set_skill_propose_threshold",
+    "scripts/agentware_lib/features/configcmd/cfgidentity.py::_set_user_handle",
+    "scripts/agentware_lib/features/configcmd/cfgidentity.py::_skill_propose_threshold_only",
+    "scripts/agentware_lib/features/configcmd/cfgidentity.py::_user_handle_only",
+    "scripts/agentware_lib/features/configcmd/cfgkbgit.py::_kb_autocommit_only",
+    "scripts/agentware_lib/features/configcmd/cfgkbgit.py::_kb_push_only",
+    "scripts/agentware_lib/features/configcmd/cfgkbgit.py::_set_autocommit",
+    "scripts/agentware_lib/features/configcmd/cfgkbgit.py::_set_push",
+    "scripts/agentware_lib/features/configcmd/cfgorg.py::_handle_org",
+    "scripts/agentware_lib/features/configcmd/cfgorg.py::_kb_mode_only",
+    "scripts/agentware_lib/features/configcmd/cfgorg.py::_org_triggered",
+    "scripts/agentware_lib/features/configcmd/cfgorg.py::_set_kb_mode",
+    "scripts/agentware_lib/features/configcmd/cfgphases.py::_handle_phase",
+    "scripts/agentware_lib/features/configcmd/cfgphases.py::_phase_triggered",
+    "scripts/agentware_lib/features/configcmd/cfgretrieval.py::_embed_model_only",
+    "scripts/agentware_lib/features/configcmd/cfgretrieval.py::_embedder_only",
+    "scripts/agentware_lib/features/configcmd/cfgretrieval.py::_retrieval_mode_only",
+    "scripts/agentware_lib/features/configcmd/cfgretrieval.py::_set_embed_model",
+    "scripts/agentware_lib/features/configcmd/cfgretrieval.py::_set_embedder",
+    "scripts/agentware_lib/features/configcmd/cfgretrieval.py::_set_mode",
+    "scripts/agentware_lib/features/configcmd/cfgretrieval.py::_set_retrieval_mode",
+    "scripts/agentware_lib/features/configcmd/cfgshow.py::_show_config"
+   ],
+   "rationale": "Task 21 split the ~590-line guard-clause chain into per-setting handlers behind CONFIG_ROUTES; cmd_config is now the walk over that table."
+  },
+  {
+   "name": "cmd_dashboard",
+   "local_chars": 1278,
+   "donor_chars": 1285,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metricscmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1285
+  },
+  {
+   "name": "cmd_decide",
+   "local_chars": 2673,
+   "donor_chars": 2792,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/curationcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2792,
+   "host": "scripts/agentware_lib/features/curationcmd.py",
+   "floor_chars": 2307,
+   "absorbs": [
+    "scripts/agentware_lib/features/curationcmd.py::_curation_topic",
+    "scripts/agentware_lib/features/curationcmd.py::_near_duplicate_refusal",
+    "scripts/agentware_lib/features/curationcmd.py::_entry_probe_text",
+    "scripts/agentware_lib/features/curationwrite.py::_refuse_existing_entry",
+    "scripts/agentware_lib/features/curationwrite.py::_finish_curation_write",
+    "scripts/agentware_lib/features/curationwrite.py::_emit_curation_entry",
+    "scripts/agentware_lib/features/curationcmd.py::_curation_title",
+    "scripts/agentware_lib/features/curationcmd.py::_decide_author"
+   ],
+   "rationale": "Task 99 wave 13: 17 branches -> 9. This row is new because until this wave `cmd_decide` still carried the write chain INLINE -- its own copy of the three-way collision refusal, the `_do_add`-plus-unlink rollback and the emit -- so the donor's longer body was paid for by a body that duplicated `cmd_learn`. The duplication is what the two ceiling rows diagnosed and what `features/curationwrite` removes: the three named write-chain receivers are the SAME objects both verbs now call, and the only difference between the two calls is a noun ('learning' / 'decision'), a json key and a label, all passed as arguments. `_decide_author` is named separately rather than folded into `learn`'s `_learn_provenance` on purpose -- see that row. What did NOT move: the lock span (decide takes the index lock BEFORE it validates its topic, and emits inside it) and the auto-`decision` tag rule, both pinned by `tests/unit/features/test_curationcmd_handlers.py` with tripwire fixtures rather than by return codes, and both byte-identical across the 64-row two-boundary capture the wave diffed."
+  },
+  {
+   "name": "cmd_dream",
+   "local_chars": 3507,
+   "donor_chars": 3843,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dream.py"
+   ],
+   "adjudication": "superseded",
+   "winner_chars": 3843,
+   "floor_chars": 3603,
+   "rationale": "Task 15 deleted the KB-repointing module; the donor's extra 240 chars are the _dream_maybe_repoint_kb call and its kb_repoint cycle field, deliberately removed."
+  },
+  {
+   "name": "cmd_eval",
+   "local_chars": 4233,
+   "donor_chars": 4488,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/evalcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4488,
+   "host": "scripts/agentware_lib/retrieval/evalcmd.py",
+   "floor_chars": 1121,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/evalcmd.py::_run_ablate_suite",
+    "scripts/agentware_lib/retrieval/evalcmd.py::_run_default_suite",
+    "scripts/agentware_lib/retrieval/evalsuites.py::print_ablate_report",
+    "scripts/agentware_lib/retrieval/evalsuites.py::print_default_report"
+   ],
+   "rationale": "Task 99 wave 10: 21 branches / 120 lines -> 10 / 35. The handler was a DISPATCHER with two of its four arms inlined -- its own docstring already named the other two as sub-runners -- so the two that were written out are now named beside them. Each receiver is a step an operator can lose: drop `_run_default_suite` and the plain `eval` arm takes the ablate path; drop `print_ablate_report` and the lift table stops printing while every metric still records. Two properties in the receivers exist nowhere else: the ablate arm REFUSES two identical strategies before scoring anything (a delta of exactly zero for every metric reads as a measurement rather than a mistake), and the default arm's `_gate_exit(gate, ab)` takes TWO verdicts, so a run that passes the regression gate and fails the clean-HEAD A/B still exits non-zero -- dropping `ab` there changes no report at all. Both are pinned by `tests/unit/retrieval/test_evalcmd_owngold.py`."
+  },
+  {
+   "name": "cmd_fanout_merge_policy",
+   "local_chars": 1307,
+   "donor_chars": 1314,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanout.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1314
+  },
+  {
+   "name": "cmd_fanout_merge_queue",
+   "local_chars": 4995,
+   "donor_chars": 5075,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanoutmq.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 5075,
+   "host": "scripts/agentware_lib/features/fanoutmq/mqintegrate.py",
+   "floor_chars": 2266,
+   "absorbs": [
+    "scripts/agentware_lib/features/fanoutmq/mqintegrate.py::_mq_queue_opts",
+    "scripts/agentware_lib/features/fanoutmq/mqintegrate.py::_mq_dry_run_report",
+    "scripts/agentware_lib/features/fanoutmq/mqintegrate.py::_mq_prepare_integration",
+    "scripts/agentware_lib/features/fanoutmq/mqintegrate.py::_mq_run_gates",
+    "scripts/agentware_lib/features/fanoutmq/mqintegrate.py::_mq_process_lane"
+   ],
+   "rationale": "Task 99 wave 7 paid down the widest body left in the tree after wave 6: 31 branches / 149 lines, over BOTH ceiling caps, now 10/60. The handler is a QUEUE wrapped around a PIPELINE, and the pipeline's step order (skip -> package -> KB -> gates -> gate-artifact commit -> mark merged) was encoded in nothing but statement adjacency. The five receivers are named individually because each is a step an operator can lose: drop `_mq_run_gates` and lanes integrate ungated; drop `_mq_prepare_integration` and the KB side of the integration branch is never created, silently degrading every lane to package-only. Note what did NOT get its own receiver: the per-lane pipeline stayed ONE function (`_mq_process_lane`) rather than five named arms, because splitting it is exactly what would move the step order out of the code and into a caller where nothing states it -- five arms each read correct in isolation while a transposition between two of them is invisible. Nothing was dropped, and that is PROVEN rather than asserted: `evidence/task99/fanoutmq_boundary.py` captures 112 rows across the CLI and function boundaries -- including the lane registry bytes, both repos' porcelain, the integration monolith and the integration KB's id set after every row -- and the before/after diff is EMPTY at 158,779 bytes. The order itself is pinned by `tests/unit/features/test_mqintegrate_lane.py`, whose rows are built on lanes rigged to fail TWO steps at once so the assertion names which one won, and the non-vacuity sweep transposes each pair for real (86 mutations, 86 RED)."
+  },
+  {
+   "name": "cmd_fanout_spin_up",
+   "local_chars": 2548,
+   "donor_chars": 2561,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanout.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2561,
+   "host": "scripts/agentware_lib/features/fanout.py",
+   "floor_chars": 2014,
+   "absorbs": [
+    "scripts/agentware_lib/features/fanout.py::_spin_up_preflight",
+    "scripts/agentware_lib/features/fanout.py::_print_spin_up_lanes"
+   ],
+   "rationale": "Task 99 wave 7: 13 branches -> 6. The two receivers are the two halves that are not per-lane: a WHOLE-COMMAND preflight (both repos resolved, both base refs defaulted through each other, both work trees proven) and the text renderer. The preflight is factored out rather than inlined per lane because every failure it can find is fatal for EVERY feature named on the command line -- reporting it per-lane would repeat one message N times and still provision nothing. Losing `_spin_up_preflight` would drop the work-tree guard and let spin-up attempt `worktree add` against a plain directory; losing `_print_spin_up_lanes` would drop the error-row skip that keeps a failed lane from being printed twice. Both are pinned by `tests/unit/features/test_fanout.py` and the boundary capture's 15 spin-up rows."
+  },
+  {
+   "name": "cmd_fanout_teardown",
+   "local_chars": 3118,
+   "donor_chars": 3145,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanoutmq.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3145,
+   "host": "scripts/agentware_lib/features/fanoutmq/mqteardown.py",
+   "floor_chars": 1662,
+   "absorbs": [
+    "scripts/agentware_lib/features/fanoutmq/mqteardown.py::_teardown_one_lane",
+    "scripts/agentware_lib/features/fanoutmq/mqteardown.py::_teardown_report"
+   ],
+   "rationale": "Task 99 wave 7: 16 branches -> 5. This is the only place in the package that runs `branch -D`, so its shrink is the one that would matter most if a step had been dropped rather than moved. `_teardown_one_lane` holds the ENTIRE R-GIT-02 safety order -- the blocker is consulted before anything is removed, --dry-run answers before that, worktrees go before their branches (a branch checked out by a live worktree cannot be deleted), and the registry entry is dropped LAST so a failure anywhere above leaves the lane re-runnable. It writes its own stderr because for a refusal the MESSAGE is the contract: teardown never prompts, so the reason plus the --force escape is the operator's only handoff. `_teardown_report` keeps the text/json asymmetry (text drops the rows stderr already carried; json keeps every one). Both are pinned by `tests/unit/features/test_mqteardown.py`, including rows that transpose the safety order -- where a transposition is not cosmetic, it deletes an operator's uncommitted work -- and the boundary capture is byte-identical."
+  },
+  {
+   "name": "cmd_features",
+   "local_chars": 683,
+   "donor_chars": 714,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/curation.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 714
+  },
+  {
+   "name": "cmd_gate_release",
+   "local_chars": 1676,
+   "donor_chars": 1689,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/releasegate.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1689,
+   "host": "scripts/agentware_lib/ops/releasegate.py",
+   "floor_chars": 1360,
+   "absorbs": [
+    "scripts/agentware_lib/ops/releasegate.py::_emit_skip",
+    "scripts/agentware_lib/ops/releasegate.py::_print_gate_report"
+   ],
+   "rationale": "The two graceful no-ops -- the kill-switch and the absent workspace -- carried BYTE-IDENTICAL emitters, differing only in their reason string. That is not merely duplication: a divergence between the two would be a silent change in what a SKIP means on one of the two paths, and a skip is reported as `passed: true` on purpose (the gate makes no claim about a tree it did not measure). One `_emit_skip` now owns that contract for both, and the completed-run report moved to `_print_gate_report`, leaving the parent as the tier assembly. 13 branches -> 7."
+  },
+  {
+   "name": "cmd_index_add",
+   "local_chars": 978,
+   "donor_chars": 961,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/indexcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 978
+  },
+  {
+   "name": "cmd_index_migrate",
+   "local_chars": 1661,
+   "donor_chars": 1710,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/indexcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1710
+  },
+  {
+   "name": "cmd_index_rebuild",
+   "local_chars": 1347,
+   "donor_chars": 1378,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/indexcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1378
+  },
+  {
+   "name": "cmd_index_remove",
+   "local_chars": 853,
+   "donor_chars": 802,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/indexcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 853
+  },
+  {
+   "name": "cmd_index_sync",
+   "local_chars": 2283,
+   "donor_chars": 2178,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/indexcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2283,
+   "host": "scripts/agentware_lib/features/indexcmd.py",
+   "floor_chars": 566,
+   "absorbs": [
+    "scripts/agentware_lib/features/indexcmd.py::_sync_dry_report",
+    "scripts/agentware_lib/features/indexcmd.py::_sync_prompt_row",
+    "scripts/agentware_lib/features/indexcmd.py::_sync_apply",
+    "scripts/agentware_lib/features/indexcmd.py::_sync_fix_report"
+   ],
+   "rationale": "Two disjoint modes shared one body and each re-implemented its own renderer, with the interactive prompts inlined in the middle of the --fix loop. The split follows the obligation rather than the flag: `_sync_apply` MUTATES the in-memory index and nothing else, which is what lets the handler keep the rule that matters -- persist ONLY when something was added, so a run where every add failed leaves index.json untouched. `_sync_prompt_row` isolates the one place that can block on stdin (R-SHELL-01). 18 branches -> 4, and the lock, the load guard and the persist decision stay in the parent where the B2 lost-update comment is."
+  },
+  {
+   "name": "cmd_index_validate",
+   "local_chars": 531,
+   "donor_chars": 731,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/indexcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 731
+  },
+  {
+   "name": "cmd_ingest",
+   "local_chars": 3355,
+   "donor_chars": 3268,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/curation.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3355,
+   "host": "scripts/agentware_lib/knowledge/curation/curationingest.py",
+   "floor_chars": 1784,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/curation/curationingest.py::_ingest_dispatch_adapter",
+    "scripts/agentware_lib/knowledge/curation/curationingest.py::_ingest_select",
+    "scripts/agentware_lib/knowledge/curation/curationingest.py::_ingest_commit",
+    "scripts/agentware_lib/knowledge/curation/curationingest.py::_ingest_print_text"
+   ],
+   "rationale": "Task 99 wave 13: 20 branches / 106 lines -> 4 / 63. The four receivers are the four stages the body already was, and the seam that matters is `_ingest_commit`: the ported body's whole point is that the index lock spans load -> dedup -> register -> save and NOTHING else, while this tree's pre-port copy had widened it to cover adapter parsing of an arbitrary path, the staging write, the metric append and every line of output. Naming the critical section as its own receiver makes that boundary a function signature instead of a comment. `_ingest_dispatch_adapter` keeps the source set CLOSED -- an unknown `--source` is refused, never defaulted -- and that arm is unreachable from the CLI because argparse's `choices=` rejects it first, which is why the owning unit file drives it directly. `_ingest_select` keeps ABSENT and EMPTY distinct: no `--only` admits everything, `--only ' , '` admits nothing. The three dedup routes (id, content fingerprint, and an id already taken earlier in the same batch) each have a fixture only that route can explain in `tests/unit/knowledge/test_curationingest.py` -- the wave's non-vacuity sweep proved the obvious fixtures do NOT separate them, and two were rewritten because of it."
+  },
+  {
+   "name": "cmd_init",
+   "local_chars": 3239,
+   "donor_chars": 3571,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/setupcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3571,
+   "host": "scripts/agentware_lib/features/setupcmd.py",
+   "floor_chars": 1329,
+   "absorbs": [
+    "scripts/agentware_lib/features/setupcmd.py::_init_dirs",
+    "scripts/agentware_lib/features/setupcmd.py::_init_seed_index",
+    "scripts/agentware_lib/features/setupcmd.py::_init_rosters",
+    "scripts/agentware_lib/features/setupcmd.py::_init_templates",
+    "scripts/agentware_lib/features/setupcmd.py::_init_refuse_repoint",
+    "scripts/agentware_lib/features/setupcmd.py::_init_report"
+   ],
+   "rationale": "Five independently-idempotent scaffold steps, a refusal guard and a two-mode report were inlined in one body, so its length was the sum of six obligations and its branch count the sum of their guards. Each step is now its own function returning what the report renders -- which is what makes each one's idempotence testable ON ITS OWN rather than only through 'the dir works afterwards'. The ORDER is the parent's remaining job and is load-bearing: the guard runs AFTER the scaffold (so a refused repoint still leaves the requested dir structurally valid) and BEFORE the config write (which is the clobber it exists to prevent). 19 branches -> 1."
+  },
+  {
+   "name": "cmd_kb_git_commit",
+   "local_chars": 2888,
+   "donor_chars": 3132,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/staging.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3132,
+   "host": "scripts/agentware_lib/ops/staging.py",
+   "floor_chars": 2643,
+   "absorbs": [
+    "scripts/agentware_lib/ops/staging.py::_kb_commit_subject",
+    "scripts/agentware_lib/ops/staging.py::_git_add_batched"
+   ],
+   "rationale": "Task 57 widened the de-commit sweep from the nine derived artifacts to the whole declared ignore contract, which pushed this handler further past caps it was already over (the ceiling fixture named it at 20 branches). Its densest branch cluster was subject derivation -- a pure function of (args, changed paths) with no git state in it -- so that became `_kb_commit_subject`, and the three-statement `git add` tail became `_git_add_batched` when the path list stopped being bounded. Every statement that left the handler is accounted for in one of the two receivers; the extraction was verified statement-by-statement against the pre-move body, not by eye. The move CREATED a contract no gate can see -- the refusal is now signalled by returning None -- and that CLI-unreachable defensive branch is locked behaviourally by `KbCommitSubjectContractTest` in `tests/unit/ops/test_kb_git.py`, whose three cases were each proven to redden (drop the handler's None arm; make the helper fall back instead of refusing; give the handler its own diverging copy of one branch). The four derivation branches keep their pre-existing end-to-end coverage, untouched."
+  },
+  {
+   "name": "cmd_kb_git_merge_continue",
+   "local_chars": 1153,
+   "donor_chars": 1178,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/kbsync.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1178,
+   "host": "scripts/agentware_lib/ops/kbsync.py",
+   "floor_chars": 824,
+   "absorbs": [
+    "scripts/agentware_lib/ops/kbsync.py::_resolve_sync_target"
+   ],
+   "rationale": "Task 99 wave 8: the second caller of the shared precondition chain, and the reason the chain is parameterized rather than copied. This verb takes the C-3 refusal and the C-4 degrade but NOT the upstream check, because a paused rebase must stay finishable on a repo whose remote has since gone away. That difference is one keyword argument here and one assertion in `tests/unit/ops/test_kbsync_handlers.py`; before the split it was two divergeable copies of the same four guards. This row carried no ceiling debt of its own -- it shrank as a side effect of paying down its sibling's -- and it is adjudicated anyway, because the differ cannot tell a shrunken body from a dropped capability."
+  },
+  {
+   "name": "cmd_kb_git_pull",
+   "local_chars": 1848,
+   "donor_chars": 1672,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/staging.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1848,
+   "host": "scripts/agentware_lib/ops/kbpull.py",
+   "floor_chars": 1276,
+   "absorbs": [
+    "scripts/agentware_lib/ops/kbpull.py::_pull_preconditions",
+    "scripts/agentware_lib/ops/kbgit.py::_first_line"
+   ],
+   "rationale": "Task 99 wave 8: 13 branches -> 5. `_pull_preconditions` holds the three guards a fast-forward requires and, more importantly, their ORDER: a repo with no upstream is reported as such even when it is ALSO dirty, because 'you have no remote to pull from' is the actionable fact and 'commit your work first' would send the operator to fix the wrong thing. Losing that receiver would drop the clean-tree precondition, and a fast-forward onto uncommitted writes is the one way this verb can destroy work. The second receiver is the shared first-line reduction, which this handler uses TWICE -- once for the failed-fetch notice and once for the success summary. Pinned by `tests/unit/ops/test_kbpull.py`, including the dirty-AND-no-upstream fixture that makes the order falsifiable."
+  },
+  {
+   "name": "cmd_kb_git_push",
+   "local_chars": 1900,
+   "donor_chars": 1931,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/kbsync.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1931,
+   "host": "scripts/agentware_lib/ops/kbsync.py",
+   "floor_chars": 1357,
+   "absorbs": [
+    "scripts/agentware_lib/ops/kbsync.py::_resolve_sync_target"
+   ],
+   "rationale": "Task 99 wave 8: 13 branches -> 7. The receiver is the four-step precondition chain this verb shares with `kb-git merge-continue`, which was written inline at BOTH call sites and is now enforced once. It is named as a receiver rather than folded silently because it holds two guards whose loss is not visible in ordinary use: C-3, which REFUSES to push the agentware package repo, and C-4, which degrades a non-repo target to a local-only skip instead of blocking work. Their ORDER is load-bearing too -- the refusal precedes the upstream check, so a package repo with no upstream refuses loudly rather than skipping quietly -- and it is pinned on a fixture where both would fire, in `tests/unit/ops/test_kbsync_handlers.py`."
+  },
+  {
+   "name": "cmd_kb_git_status",
+   "local_chars": 815,
+   "donor_chars": 822,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/kbgit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 822
+  },
+  {
+   "name": "cmd_learn",
+   "local_chars": 3607,
+   "donor_chars": 3214,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/curationcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3607,
+   "host": "scripts/agentware_lib/features/curationcmd.py",
+   "floor_chars": 1817,
+   "absorbs": [
+    "scripts/agentware_lib/features/curationcmd.py::_curation_topic",
+    "scripts/agentware_lib/features/curationcmd.py::_near_duplicate_refusal",
+    "scripts/agentware_lib/features/curationcmd.py::_entry_probe_text",
+    "scripts/agentware_lib/features/curationwrite.py::_refuse_existing_entry",
+    "scripts/agentware_lib/features/curationwrite.py::_finish_curation_write",
+    "scripts/agentware_lib/features/curationwrite.py::_emit_curation_entry",
+    "scripts/agentware_lib/features/curationcmd.py::_curation_title",
+    "scripts/agentware_lib/features/curationcmd.py::_learn_body",
+    "scripts/agentware_lib/features/curationcmd.py::_learn_provenance"
+   ],
+   "rationale": "TASK 91 (carried forward verbatim, because a moved row that loses why it exists is a deleted row with extra steps): task 91 hardened `decide`'s `--topic`, which took the string VERBATIM as both the decisions/ filename stem and the entry id while `learn` had normalized since 260710-learning-repair-p1. The fix is a SHARE, not a second implementation: a grammar the sibling verb skips is indistinguishable from no grammar for whoever calls the sibling, and two copies would drift on the next edit. So `cmd_learn`'s three input blocks left it for the first three named receivers, and `cmd_decide` calls the same three. The parity row `kb:one-topic-grammar-for-both-curation-verbs` carries the mutation (make `cmd_decide` take `args.topic` verbatim again) that reddens the decide half while the learn half stays green -- the asymmetry itself, made executable. TASK 99 WAVE 13: 21 branches -> 9, through six more receivers. Three are the write chain `cmd_decide` had a SECOND COPY of, now shared in `features/curationwrite`; three are `learn`-only input coercions. `_learn_provenance` is deliberately NOT shared with `decide`: `learn` REFUSES a malformed `--author` and `decide` falls back to the resolved handle, and that asymmetry is load-bearing for the loop, which promotes `> DECISION:` markers unattended and must not lose a recorded decision to a bad handle. The emit stays OUTSIDE the lock here and INSIDE it in `cmd_decide` -- pre-existing on both sides of the merge, preserved because moving it changes how long a global lock is held. Pinned by `tests/unit/features/test_curationcmd.py` (the four shared input contracts) and `test_curationcmd_handlers.py` (the two lock spans, as ordered event logs), with `test_learn_hardening.py` passing UNCHANGED across the move."
+  },
+  {
+   "name": "cmd_mcp",
+   "local_chars": 1030,
+   "donor_chars": 1043,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/mcp.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1043
+  },
+  {
+   "name": "cmd_metrics",
+   "local_chars": 2860,
+   "donor_chars": 2183,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metricscmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2860,
+   "host": "scripts/agentware_lib/ops/metricscmd.py",
+   "floor_chars": 2262,
+   "absorbs": [
+    "scripts/agentware_lib/ops/metricscmd.py::_report_retrieval"
+   ],
+   "rationale": "`metrics --retrieval` is a distinct report over the retrieval metrics rather than the session aggregate, and it short-circuits before any session parsing. It landed in the surface pass as a flag the lib ACCEPTED and then ignored, which is worse than a missing flag -- the caller gets exit 0 and the wrong report. Extracting it is what let the parent stay under its branch cap while the flag does something."
+  },
+  {
+   "name": "cmd_plan_add_task",
+   "local_chars": 1307,
+   "donor_chars": 1314,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planauthor.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1314
+  },
+  {
+   "name": "cmd_plan_lint",
+   "local_chars": 1179,
+   "donor_chars": 738,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planlint.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1179,
+   "host": "scripts/agentware_lib/ops/planlint.py",
+   "floor_chars": 792,
+   "absorbs": [
+    "scripts/agentware_lib/ops/planlint.py::_plan_lint_read",
+    "scripts/agentware_lib/ops/planlint.py::_emit_plan_lint"
+   ],
+   "rationale": "The `plan lint` CLI adapter split alongside its rule set at checkpoint 3: the path read + R1 parse became `_plan_lint_read` and the text/json rendering became `_emit_plan_lint`, leaving the handler as argument wiring. The floor only bit at step 6, when the monolith's copy — which had been paying it — was deleted."
+  },
+  {
+   "name": "cmd_plan_new",
+   "local_chars": 3439,
+   "donor_chars": 843,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planauthor.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3439,
+   "host": "scripts/agentware_lib/ops/planauthor/plannew.py",
+   "floor_chars": 1917,
+   "absorbs": [
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_plannew_auto_fields",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_plannew_auto_guards",
+    "scripts/agentware_lib/ops/planauthor/plannew.py::_plannew_context_seed"
+   ],
+   "rationale": "Same cap, same module: 122 lines / 20 branches on arrival. The `--auto` machine-plan path (slug check, provenance sanitize, the g1 target and text refusals, the g2 target neutralization and the g3 draft/ready lifecycle cap) and the `--context` g1 refusal moved into named `_plannew_*` helpers, leaving the handler as orchestration. Each refusal was re-proved firing after the split."
+  },
+  {
+   "name": "cmd_plan_set_status",
+   "local_chars": 1114,
+   "donor_chars": 1121,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planauthor.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1121
+  },
+  {
+   "name": "cmd_plan_target_dirs",
+   "local_chars": 325,
+   "donor_chars": 335,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planauthor.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 335
+  },
+  {
+   "name": "cmd_profile",
+   "local_chars": 887,
+   "donor_chars": 894,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/setupcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 894
+  },
+  {
+   "name": "cmd_query",
+   "local_chars": 2074,
+   "donor_chars": 2017,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/graph.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2074,
+   "host": "scripts/agentware_lib/knowledge/graph.py",
+   "floor_chars": 573,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/graph.py::_lookup_maps",
+    "scripts/agentware_lib/knowledge/graph.py::_direct_results",
+    "scripts/agentware_lib/knowledge/graph.py::_graph_adjacency",
+    "scripts/agentware_lib/knowledge/graph.py::_traverse_results"
+   ],
+   "rationale": "The `query` handler fused four O(1) lookups with three graph traversals in one if/elif chain, and the three traversals were near-verbatim copies of each other -- build the adjacency, walk it, map ids back to entries -- differing only in WHICH direction they walk. That is three places for the union merge and the sorted-dedup to drift apart, and it is why `_graph_adjacency` takes the direction as an argument instead of being written out three times. The split makes ONE previously-implicit contract explicit and testable: `_direct_results` returns None only when no direct mode was SELECTED, and `[]` when a selected mode matched nothing, so `query --id nope` can never fall through to a traversal and answer a different question. 29 branches -> 5."
+  },
+  {
+   "name": "cmd_recall",
+   "local_chars": 5322,
+   "donor_chars": 5143,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/recallcmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 5322,
+   "host": "scripts/agentware_lib/retrieval/recallcmd.py",
+   "floor_chars": 2358,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/recallcmd.py::_print_recall_text",
+    "scripts/agentware_lib/retrieval/recallcmd.py::_print_recall_overflow",
+    "scripts/agentware_lib/retrieval/recallcmd.py::_work_scope_ranked",
+    "scripts/agentware_lib/retrieval/recallcmd.py::_work_scope_budget_walk",
+    "scripts/agentware_lib/retrieval/recallcmd.py::_work_scope_payload",
+    "scripts/agentware_lib/retrieval/recallcmd.py::_run_work_scope_recall"
+   ],
+   "rationale": "Task 99 wave 9 re-adjudicates the task-54 row: 19 branches -> 10. The four new receivers are the `--scope work` arm, which was a SECOND COMMAND inlined into this one -- ten of the nineteen branches, sharing only the argument validation with the curated path and none of its ranking, its payload shape or its renderer. `_work_scope_ranked` holds the plan-status multiplier and the last-key-first stable-sort order that implements score desc / created desc / id asc; lose it and a superseded plan competes with the plan that replaced it on equal terms forever. `_work_scope_budget_walk` is the work arm's own INV-5 walk over a different record shape (heading as summary, literal category 'work'). `_work_scope_payload` keeps the empty-corpus answer a well-formed payload rather than an error. The two original print receivers are unchanged and still named. Proven byte-identical across 34 CLI rows including every validation refusal, both formats and four work-scope budgets."
+  },
+  {
+   "name": "cmd_skill_add",
+   "local_chars": 4625,
+   "donor_chars": 4359,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/skills.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4625,
+   "host": "scripts/agentware_lib/features/skills.py",
+   "floor_chars": 1387,
+   "absorbs": [
+    "scripts/agentware_lib/features/skills.py::_resolve_add_source",
+    "scripts/agentware_lib/features/skills.py::_vet_or_refuse",
+    "scripts/agentware_lib/features/skills.py::_skill_add_kb",
+    "scripts/agentware_lib/features/skillmanifest.py::_emit_skill_add",
+    "scripts/agentware_lib/knowledge/skillentry.py::skill_register_entry"
+   ],
+   "rationale": "Task 99 wave 11: 19 branches / 105 lines -> 8 / 46. Task 54's finding is CARRIED FORWARD and still holds: the vetter call was not a decomposition when the port started, it was a downgrade -- the modular copy called `vet_skill_dir` (the danger-marker scan) directly instead of the BLOCK-dominant `_skill_verdict`, so a skill tree containing a SYMLINK installed cleanly and the install-name validation and REVIEW tier were bypassed entirely. `_vet_or_refuse` is where that tiered verdict lives, and it stays a named receiver for that reason. This wave adds three more, each a step an operator can lose: drop `_resolve_add_source` and the remote-URL refusal goes with it, turning `skill add --source https://...` from a refusal into a path that never resolves; drop `_skill_add_kb` and the DEFAULT destination stops registering an index entry while still copying the tree, so the skill installs and is unfindable. `_emit_skill_add` is named because it is now the SINGLE renderer for BOTH destinations, and the two documents are deliberately NOT the same: a harness-path install carries `indexed: false` and no `id`/`path`, the KB install carries both, in a fixed key ORDER. The payload is therefore built by the CALLER and passed in -- re-deriving it inside the renderer is exactly how the two documents would silently converge. What did NOT move is the ORDER of the two external-source gates: the vet runs BEFORE the `--allow-external` confirmation, so a dangerous source is BLOCKED outright rather than offered a flag that would install it. The only input separating the two orderings is a source that is both dangerous and unconfirmed, and it is driven at the boundary and pinned by `tests/unit/features/test_skills.py`."
+  },
+  {
+   "name": "cmd_skill_propose",
+   "local_chars": 1730,
+   "donor_chars": 3953,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/proposals.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3953,
+   "host": "scripts/agentware_lib/features/proposals/proposeauthor.py",
+   "floor_chars": 2464,
+   "absorbs": [
+    "scripts/agentware_lib/features/proposals/proposeauthor.py::_propose_author"
+   ],
+   "rationale": "The two pre-merge trees both shipped `skill propose` and meant DIFFERENT things by it: proposal AUTHORING (create-or-increment a skills-proposed/ ledger) and argument-less skill-CANDIDATE detection. The union fixture folds both lifecycles' FLAGS onto one node, but it is DERIVED and its adjudication table fires only where BOTH trees declare an action -- `--slug` is donor-only, so its `required` cannot be relaxed and the merged `propose` IS the authoring lifecycle. Detection keeps its own spelling, `skill candidates`, against the same handler: capability preserved, invocation moved. This parent is the validation + the ledger write it delegates to `_propose_author`."
+  },
+  {
+   "name": "cmd_skill_remove",
+   "local_chars": 1298,
+   "donor_chars": 1255,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/skills.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1298,
+   "host": "scripts/agentware_lib/features/skills.py",
+   "floor_chars": 1012,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/skillentry.py::skill_unregister_entry"
+   ],
+   "rationale": "The entry/tag-map removal moved into `skill_unregister_entry` under the same `index._index_lock` discipline as the register direction. Verified rather than assumed: a shrink here would otherwise be indistinguishable from dropping the lock, which is exactly the silent lost-update this row exists to police."
+  },
+  {
+   "name": "cmd_skill_validate",
+   "local_chars": 2195,
+   "donor_chars": 2813,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/skills.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2813,
+   "host": "scripts/agentware_lib/features/skills.py",
+   "floor_chars": 840,
+   "absorbs": [
+    "scripts/agentware_lib/features/skills.py::_skill_dir_errors",
+    "scripts/agentware_lib/features/skills.py::_catalog_validate_results",
+    "scripts/agentware_lib/features/skillmanifest.py::_emit_validate"
+   ],
+   "rationale": "Task 99 wave 11: 29 branches / 79 lines -> 10 / 25, the second-widest body in the wave. The row was a plain `longer-body` -- never adjudicated -- and this tree satisfied the donor's 2813-char floor by holding a body that RE-IMPLEMENTED `_validate_skill_dir` inline, eighteen lines of it, beside the helper it duplicated. Deleting a duplicate reads to a LENGTH proxy as a loss, which is why the row moves to `decomposed`: the receivers below are what the duplicate became, and together they still clear the winner. The two arms are NOT one call, and `_skill_dir_errors` is parameterised rather than unified because of it: the `--source` arm spells its two file-level refusals with the ABSOLUTE resolved path while the catalog arm spells them with the RELATIVE `source` the catalog declared, and the catalog arm carries a catalog-name mismatch that sits BETWEEN the folder mismatch and the description check. A refactor that simply called `_validate_skill_dir` from the catalog loop -- which is what the ceiling row's own seam text proposed -- would have changed both, silently. The input that makes it observable is a catalog entry wrong in all three places at once, and it is driven at the boundary and pinned by `tests/unit/features/test_skills.py`."
+  },
+  {
+   "name": "cmd_update",
+   "local_chars": 6642,
+   "donor_chars": 6038,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/updatecmd.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 6642,
+   "host": "scripts/agentware_lib/features/updatecmd.py",
+   "floor_chars": 2501,
+   "absorbs": [
+    "scripts/agentware_lib/features/updatecmd.py::_update_self_heal",
+    "scripts/agentware_lib/features/updatecmd.py::_update_status_line",
+    "scripts/agentware_lib/features/updatecmd.py::_update_upstream_info",
+    "scripts/agentware_lib/features/updatecmd.py::_upstream_catalog_diff",
+    "scripts/agentware_lib/features/updatecmd.py::_catalog_diff_lines",
+    "scripts/agentware_lib/features/updatecmd.py::_update_check_report",
+    "scripts/agentware_lib/features/updatecmd.py::_update_apply_result"
+   ],
+   "rationale": "Task 41 ported the signed-tag update channel. The handler arrived at 166 lines against a DECLARED debt of 163 (the ceiling fixture had already named this module by path), so it was decomposed rather than having its allowance widened: `--self-heal` became `_update_self_heal`, the one mode that MUTATES and the one whose exit code carries a non-obvious rule (a migrate-error must exit non-zero even though it sets no needs_manual_recovery flag). The other four flags stayed inline, and that left the handler at 32 branches / 153 lines -- TWO ceiling rows, the widest body left in the lib at wave 15. Task 99 wave 15 finished the job the task-41 split started: each remaining mode became its own receiver, leaving the parent as the flag dispatch, the emit closure and the not-a-work-tree guard (32/153 -> 6/64). The floor falls 6229 -> 2501 with the parent, and the host-floor obligation is what stops the parent being hollowed out further behind seven bulky helpers."
+  },
+  {
+   "name": "cmd_whereami",
+   "local_chars": 635,
+   "donor_chars": 1149,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/cli.py"
+   ],
+   "adjudication": "superseded",
+   "winner_chars": 1149,
+   "floor_chars": 865,
+   "rationale": "Task 18 replaced the donor's vendor-specific Config/src walk with the marker-driven resolver in core.projectcontext; the handler now only picks a start directory and renders."
+  },
+  {
+   "name": "cmd_worklog_scan",
+   "local_chars": 1536,
+   "donor_chars": 873,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/worklog.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1536
+  },
+  {
+   "name": "conflict_pairs",
+   "local_chars": 1139,
+   "donor_chars": 1155,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/freshness.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1155
+  },
+  {
+   "name": "date_age_days",
+   "local_chars": 584,
+   "donor_chars": 596,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/acr.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 596
+  },
+  {
+   "name": "decision_stems",
+   "local_chars": 73,
+   "donor_chars": 79,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/worklog.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 79
+  },
+  {
+   "name": "derive_agent_activity",
+   "local_chars": 3140,
+   "donor_chars": 3236,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/derive.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3236,
+   "host": "scripts/agentware_lib/ops/agentactivity.py",
+   "floor_chars": 2103,
+   "absorbs": [
+    "scripts/agentware_lib/ops/agentactivity.py::_select_agent_sessions",
+    "scripts/agentware_lib/ops/agentactivity.py::_active_marker",
+    "scripts/agentware_lib/ops/agentactivity.py::_agent_status",
+    "scripts/agentware_lib/ops/agentactivity.py::_activity_breakdowns"
+   ],
+   "rationale": "Decomposed AND MOVED: `ops/derive.py` was at 587 of its 600-line cap, so the helpers could not land in place, and the seam was already there to be read -- every other `derive_*` is a pure fold over parsed rows with no notion of WHO ran them and no reference instant, while this one carries an identity taxonomy AND a wall-clock `now`. It now owns `ops/agentactivity.py`, with `ops.derive` importing the name back so `derive_agents` and every by-name caller still resolve it. `_select_agent_sessions` keeps the two rules that decide the whole payload: selection is on the RESOLVED identity and never on the passive `stage` label a transcript's prose produces (a session that merely discussed planning is not a planner), and every selected row is COPIED before `_identity` and `cost_usd` are written onto it, because the originals are held in the shared parse cache. `_active_marker` keeps `end` preferred over `start` so a session still being written does not age out mid-run, and refuses to call an unparseable stamp active -- an idle agent read as running is the failure the window exists to prevent. `_activity_breakdowns` keeps the asymmetry between the two rollups: a session with no DATE is left out of the day series (it is plotted, and an invented bucket would draw) while a session with no FEATURE is counted under the unattributed key (dropping it would make the per-feature costs stop summing to the total). Parent 17 -> 6. Pinned by `SelectSessionsTest`, `ActiveMarkerTest`, `AgentStatusTest`, `BreakdownsTest` and `DeriveAgentActivityTest` in `tests/unit/ops/test_agentactivity.py`, which lands WITH the module, and whose no-mutation assertion is the mutation the curated parity row `mod:unit:agentactivity` names."
+  },
+  {
+   "name": "derive_agents",
+   "local_chars": 535,
+   "donor_chars": 549,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/derive.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 549
+  },
+  {
+   "name": "derive_alerts",
+   "local_chars": 1867,
+   "donor_chars": 1670,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/alerts.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1867,
+   "host": "scripts/agentware_lib/ops/alerts.py",
+   "floor_chars": 1670,
+   "absorbs": [
+    "scripts/agentware_lib/ops/alerts.py::_alerts_regression",
+    "scripts/agentware_lib/ops/alerts.py::_alerts_unpromoted",
+    "scripts/agentware_lib/ops/alerts.py::_alerts_kb",
+    "scripts/agentware_lib/ops/alerts.py::_alerts_scaling",
+    "scripts/agentware_lib/ops/alerts.py::_alerts_loop",
+    "scripts/agentware_lib/ops/alerts.py::_alerts_cost"
+   ],
+   "rationale": "One detector per alert FAMILY, with the parent as the list of families it runs. Each is named so a dropped family is a visible deletion rather than an alert that stops firing."
+  },
+  {
+   "name": "derive_context_tax",
+   "local_chars": 2863,
+   "donor_chars": 2880,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/derive.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2880
+  },
+  {
+   "name": "derive_failures",
+   "local_chars": 2223,
+   "donor_chars": 2242,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/failureladder.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2242,
+   "host": "scripts/agentware_lib/ops/failureladder.py",
+   "floor_chars": 1742,
+   "absorbs": [
+    "scripts/agentware_lib/ops/failureladder.py::_err_tallies",
+    "scripts/agentware_lib/ops/failureladder.py::_ladder_tally"
+   ],
+   "rationale": "Four independent passes over one step list, each with its classifier already extracted and named, and each written inline beside the others so the body's length was the sum of four tallies rather than the length of any decision. The split is the module's own distinction and not a size cut: three of the four are functions of ONE step and one reads the step that FOLLOWED each error -- which is the only reason the parent sorts by the trace's global index at all. The five R-FAIL tiers stay where they already live. 15 branches -> 6."
+  },
+  {
+   "name": "derive_iteration_costs",
+   "local_chars": 1802,
+   "donor_chars": 1758,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/derive.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1802,
+   "host": "scripts/agentware_lib/ops/derive.py",
+   "floor_chars": 1758,
+   "absorbs": [
+    "scripts/agentware_lib/ops/derive.py::_plan_marker_status_counts"
+   ],
+   "rationale": "The plan-marker tally is shared with the plan-size derivation, so it is a named helper rather than a private loop -- one definition of what an open vs done marker is."
+  },
+  {
+   "name": "derive_loop_analytics",
+   "local_chars": 839,
+   "donor_chars": 866,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loopanalytics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 866
+  },
+  {
+   "name": "derive_loop_health",
+   "local_chars": 1181,
+   "donor_chars": 1223,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loophealth.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1223
+  },
+  {
+   "name": "derive_loop_throughput",
+   "local_chars": 762,
+   "donor_chars": 785,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loopanalytics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 785
+  },
+  {
+   "name": "derive_outcome",
+   "local_chars": 1988,
+   "donor_chars": 1997,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/derive.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1997
+  },
+  {
+   "name": "derive_phase_costs",
+   "local_chars": 1337,
+   "donor_chars": 1383,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/derive.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1383
+  },
+  {
+   "name": "derive_plan_size",
+   "local_chars": 1426,
+   "donor_chars": 1436,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/derive.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1436
+  },
+  {
+   "name": "derive_trace",
+   "local_chars": 2739,
+   "donor_chars": 2762,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/looptrace.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2762,
+   "host": "scripts/agentware_lib/ops/looptrace.py",
+   "floor_chars": 1790,
+   "absorbs": [
+    "scripts/agentware_lib/ops/looptrace.py::_resolve_group_feature",
+    "scripts/agentware_lib/ops/looptrace.py::_collect_session_steps",
+    "scripts/agentware_lib/ops/looptrace.py::_group_steps_by_iteration"
+   ],
+   "rationale": "A straight pipeline whose three stages each carry a rule worth stating alone. `_resolve_group_feature` is the only way a SESSION-scoped trace can be bucketed into iterations at all -- it recovers the feature from the session's own parsed row -- and it leaves the feature unresolved rather than guessing when the row will not parse. `_collect_session_steps` stamps the originating session onto every step BEFORE the merge re-sorts them by timestamp, after which the origin is unrecoverable; the dup-check downstream scopes its signatures by that stamp precisely so a long-lived feature is not read as a dead loop. `_group_steps_by_iteration` creates a bucket on FIRST reference by EITHER stream, so an iteration that produced only a transition still appears, and files a `True` iteration under the unknown bucket rather than letting it fabricate iteration 1. Parent 19 -> 8. Pinned by `GroupFeatureTest`, `CollectStepsTest`, `GroupingTest` and `DeriveTraceTest` in `tests/unit/ops/test_looptrace.py`."
+  },
+  {
+   "name": "dream_acquire_lock",
+   "local_chars": 2337,
+   "donor_chars": 911,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamgate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2337
+  },
+  {
+   "name": "dream_lock_is_stale",
+   "local_chars": 934,
+   "donor_chars": 393,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamgate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 934
+  },
+  {
+   "name": "dream_release_lock",
+   "local_chars": 346,
+   "donor_chars": 284,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/dreamgate.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 346
+  },
+  {
+   "name": "emit_onboarding_metric",
+   "local_chars": 737,
+   "donor_chars": 743,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/metrics.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 743
+  },
+  {
+   "name": "evaluate",
+   "local_chars": 2153,
+   "donor_chars": 2198,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/metrics_rank.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2198
+  },
+  {
+   "name": "evaluate_ablation",
+   "local_chars": 1083,
+   "donor_chars": 1111,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/evalcmd.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1111
+  },
+  {
+   "name": "evaluate_gold_fixture",
+   "local_chars": 945,
+   "donor_chars": 973,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/goldfixture.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 973
+  },
+  {
+   "name": "evaluate_longmemeval",
+   "local_chars": 3724,
+   "donor_chars": 3822,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/longmemeval.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 3822
+  },
+  {
+   "name": "freshness",
+   "local_chars": 821,
+   "donor_chars": 833,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/acr.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 833
+  },
+  {
+   "name": "get_cli",
+   "local_chars": 473,
+   "donor_chars": 648,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_dashboard.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_dashboard.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 648
+  },
+  {
+   "name": "git_entry_ids_at_ref",
+   "local_chars": 1192,
+   "donor_chars": 1664,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/staging.py"
+   ],
+   "adjudication": "superseded",
+   "winner_chars": 1664,
+   "floor_chars": 1648,
+   "rationale": "Task 20 removed the internal plan-artifact reference from the docstring. Prose only -- the code is byte-identical."
+  },
+  {
+   "name": "git_info",
+   "local_chars": 654,
+   "donor_chars": 678,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 678
+  },
+  {
+   "name": "gold_fixture_path",
+   "local_chars": 123,
+   "donor_chars": 129,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/goldfixture.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 129
+  },
+  {
+   "name": "graph_relation_errors",
+   "local_chars": 1054,
+   "donor_chars": 1069,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/graph.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1069
+  },
+  {
+   "name": "kb_entry_ids",
+   "local_chars": 430,
+   "donor_chars": 448,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/staging.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 448
+  },
+  {
+   "name": "kb_git_merge_continue",
+   "local_chars": 2557,
+   "donor_chars": 2603,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/kbsync.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2603,
+   "host": "scripts/agentware_lib/ops/kbsync.py",
+   "floor_chars": 2585,
+   "absorbs": [
+    "scripts/agentware_lib/ops/kbgit.py::_first_line"
+   ],
+   "rationale": "Task 99 wave 8: 13 branches -> 12, the smallest shrink of the wave (18 characters) and the one that says most about why this table exists. The body kept every one of its eleven fail-loud dispositions -- they ARE the disposition set, which is why the ceiling row's own seam said so -- and lost only the two lines of the `rebase --continue` failure idiom, which moved to the shared reduction. To the differ an 18-character shrink is indistinguishable from a dropped branch, so the receiver is named and the floor pins the eleven that stayed."
+  },
+  {
+   "name": "kb_git_push_once",
+   "local_chars": 3945,
+   "donor_chars": 4015,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/kbsync.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 4015,
+   "host": "scripts/agentware_lib/ops/kbsync.py",
+   "floor_chars": 2793,
+   "absorbs": [
+    "scripts/agentware_lib/ops/kbsync.py::_push_attempt",
+    "scripts/agentware_lib/ops/kbsync.py::_push_after_clean_rebase",
+    "scripts/agentware_lib/ops/kbsync.py::_prose_conflict_disposition",
+    "scripts/agentware_lib/ops/kbsync.py::_resolve_derived_conflict",
+    "scripts/agentware_lib/ops/kbgit.py::_first_line"
+   ],
+   "rationale": "Task 99 wave 8 paid down the widest body left in the lib after wave 7: 22 branches, now 6. What remains in the parent is the ORDER and nothing else -- attempt, classify, rebase, classify the conflicts, dispatch -- and each receiver is named individually because each is a disposition an operator can lose. Drop `_push_attempt` and a push that failed for being OFFLINE stops being a graceful C-4 skip and starts rebasing the operator's tree; drop `_resolve_derived_conflict` and the nothing-lost gate (C-2) goes with it, so a lossy merge reaches the remote; drop `_prose_conflict_disposition` and the agent-free contract (C-1) loses its abort arm. Nothing was dropped, and that is PROVEN rather than asserted: `evidence/task99/kbsync_boundary.py` captures 112 rows across the CLI and function boundaries -- including each repo's porcelain, branch list, rebase-in-progress state, commit subjects and entry-id set after every row -- and the before/after diff is EMPTY at 32,704 bytes. The order is pinned by `tests/unit/ops/test_kbsync.py`, and the non-vacuity sweep transposes it for real (86 mutations, 86 RED)."
+  },
+  {
+   "name": "kb_git_push_synced",
+   "local_chars": 1023,
+   "donor_chars": 1230,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/kbsync.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1230
+  },
+  {
+   "name": "kb_nothing_lost_gate",
+   "local_chars": 1710,
+   "donor_chars": 1730,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/kbsync.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1730
+  },
+  {
+   "name": "learning_stems",
+   "local_chars": 72,
+   "donor_chars": 78,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/worklog.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 78
+  },
+  {
+   "name": "lint_plan",
+   "local_chars": 8734,
+   "donor_chars": 4536,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/planlint.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 8734,
+   "host": "scripts/agentware_lib/ops/planlint.py",
+   "floor_chars": 2201,
+   "absorbs": [
+    "scripts/agentware_lib/ops/planlint.py::_plan_lint_read",
+    "scripts/agentware_lib/ops/planlint.py::_lint_sections",
+    "scripts/agentware_lib/ops/planlint.py::_lint_markers",
+    "scripts/agentware_lib/ops/planlint.py::_plan_tasks",
+    "scripts/agentware_lib/ops/planlint.py::_lint_task_bodies",
+    "scripts/agentware_lib/ops/planlint.py::_lint_promise",
+    "scripts/agentware_lib/ops/planlint.py::_lint_autonomy",
+    "scripts/agentware_lib/ops/planlint.py::_lint_authorship",
+    "scripts/agentware_lib/ops/planlint.py::_lint_targets",
+    "scripts/agentware_lib/ops/plangovern.py::_lint_workorder",
+    "scripts/agentware_lib/ops/plangovern.py::_lint_status",
+    "scripts/agentware_lib/ops/plangovern.py::_lint_premises",
+    "scripts/agentware_lib/ops/plangovern.py::_plan_own_slug",
+    "scripts/agentware_lib/ops/plangovern.py::_lint_graph",
+    "scripts/agentware_lib/ops/planmarkers.py::_lint_add"
+   ],
+   "rationale": "Task 39 ported plan lint R1-R16. The monolith's body is 270 lines / 44 branches against a 120/12 per-function cap and a shrink-only debt fixture, so it is split one receiver per rule group (R12-R16 into ops.plangovern, the finding record into ops.planmarkers) with lint_plan reduced to the rule ORDER. Behaviour unchanged - proved by a differential probe running both implementations over 1017 (plan x rel_path x strict x schema) combinations with zero differences, including the ordering."
+  },
+  {
+   "name": "list_loop_features",
+   "local_chars": 886,
+   "donor_chars": 515,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/loopanalytics.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 886,
+   "host": "scripts/agentware_lib/ops/loopanalytics.py",
+   "floor_chars": 515,
+   "absorbs": [
+    "scripts/agentware_lib/ops/loopanalytics.py::_loop_analytics_for_feature",
+    "scripts/agentware_lib/ops/loopanalytics.py::derive_loop_analytics"
+   ],
+   "rationale": "The per-feature analytics moved out so the lister is a directory walk and nothing else; the heavy per-feature derivation is reused by the analytics command directly."
+  },
+  {
+   "name": "load_bm25_cache",
+   "local_chars": 825,
+   "donor_chars": 811,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bm25.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 825
+  },
+  {
+   "name": "load_embedder",
+   "local_chars": 1843,
+   "donor_chars": 1859,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/vectorcache.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1859
+  },
+  {
+   "name": "load_gold_fixture",
+   "local_chars": 2348,
+   "donor_chars": 2317,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/goldfixture.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 2348,
+   "host": "scripts/agentware_lib/retrieval/goldfixture.py",
+   "floor_chars": 1990,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/goldfixture.py::gold_fixture_path",
+    "scripts/agentware_lib/retrieval/goldfixture.py::evaluate_gold_fixture",
+    "scripts/agentware_lib/retrieval/goldfixture.py::_load_fixture_corpus",
+    "scripts/agentware_lib/retrieval/goldfixture.py::_load_fixture_gold"
+   ],
+   "rationale": "Path resolution and evaluation split out from loading, so the gate can evaluate a fixture it did not load from the default path. Task 99 wave 10 split the LOADER itself at its own seam and lowered the host floor to the measured remainder: the body was TWO sequential validation phases sharing exactly one value -- the set of ids the corpus declared, which the gold phase resolves `expected_ids` against -- so the split is where that value is produced. Both receivers are named individually because each raises a DISTINCT half of the refusal taxonomy (eight corpus messages, nine gold ones) and losing either would leave a malformed fixture reaching the scorer as a valid corpus. The split moves branches rather than removing any: every message is byte-identical, and the phase ORDER is a contract -- a document wrong in BOTH halves reports the CORPUS problem, because the gold half cannot be checked until the corpus has declared its ids. Proven a pure refactor at two boundaries by `evidence/task99/evalbench_boundary.py`, whose 24 gold-fixture rows drive the whole taxonomy and diff BYTE-IDENTICAL before and after."
+  },
+  {
+   "name": "load_index",
+   "local_chars": 1335,
+   "donor_chars": 370,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1335
+  },
+  {
+   "name": "operator_identity_strings",
+   "local_chars": 807,
+   "donor_chars": 819,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/privacy.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 819
+  },
+  {
+   "name": "provenance_coverage",
+   "local_chars": 707,
+   "donor_chars": 719,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/audit.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 719
+  },
+  {
+   "name": "rebuild_kb",
+   "local_chars": 1911,
+   "donor_chars": 1721,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1911,
+   "host": "scripts/agentware_lib/knowledge/index/indexrebuild.py",
+   "floor_chars": 1300,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/index/indexrebuild.py::_rebuild_kb_locked"
+   ],
+   "rationale": "The parent acquires the index lock and the receiver does the whole rebuild under it. Splitting on the lock boundary is what makes the critical section reviewable in one screen."
+  },
+  {
+   "name": "rebuild_vector_cache",
+   "local_chars": 997,
+   "donor_chars": 1066,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/vectorcache.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1066
+  },
+  {
+   "name": "recall_ranked",
+   "local_chars": 2324,
+   "donor_chars": 2160,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/skillpin.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 2324
+  },
+  {
+   "name": "record_acr_gate",
+   "local_chars": 653,
+   "donor_chars": 707,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 707
+  },
+  {
+   "name": "record_ledger",
+   "local_chars": 531,
+   "donor_chars": 585,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 585
+  },
+  {
+   "name": "record_ledger_suite",
+   "local_chars": 692,
+   "donor_chars": 746,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 746
+  },
+  {
+   "name": "redact_gold_path",
+   "local_chars": 1488,
+   "donor_chars": 1547,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/ledger.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1547
+  },
+  {
+   "name": "redact_ledger_gold_paths",
+   "local_chars": 1628,
+   "donor_chars": 1636,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bench.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1636
+  },
+  {
+   "name": "render_frontmatter",
+   "local_chars": 558,
+   "donor_chars": 689,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/frontmatter.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 689
+  },
+  {
+   "name": "require_knowledge_dir",
+   "local_chars": 527,
+   "donor_chars": 668,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/config.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 668
+  },
+  {
+   "name": "resolve_dream",
+   "local_chars": 414,
+   "donor_chars": 442,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 442
+  },
+  {
+   "name": "resolve_dream_max_runtime",
+   "local_chars": 611,
+   "donor_chars": 639,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 639
+  },
+  {
+   "name": "resolve_dream_schedule",
+   "local_chars": 668,
+   "donor_chars": 689,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 689
+  },
+  {
+   "name": "resolve_effective_retrieval_mode",
+   "local_chars": 948,
+   "donor_chars": 969,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/vectorcache.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 969
+  },
+  {
+   "name": "resolve_embed_model",
+   "local_chars": 426,
+   "donor_chars": 454,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 454
+  },
+  {
+   "name": "resolve_embedder_backend",
+   "local_chars": 592,
+   "donor_chars": 613,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 613
+  },
+  {
+   "name": "resolve_knowledge_dir",
+   "local_chars": 912,
+   "donor_chars": 1108,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/config.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1108
+  },
+  {
+   "name": "resolve_phase_cli",
+   "local_chars": 488,
+   "donor_chars": 516,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 516
+  },
+  {
+   "name": "resolve_phase_local",
+   "local_chars": 508,
+   "donor_chars": 515,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 515
+  },
+  {
+   "name": "resolve_phase_model",
+   "local_chars": 535,
+   "donor_chars": 563,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 563
+  },
+  {
+   "name": "resolve_user_handle",
+   "local_chars": 425,
+   "donor_chars": 446,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/routing.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 446
+  },
+  {
+   "name": "retrieve",
+   "local_chars": 1753,
+   "donor_chars": 1787,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/skillpin.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1787
+  },
+  {
+   "name": "retrieve_bm25",
+   "local_chars": 651,
+   "donor_chars": 593,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bm25.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 651
+  },
+  {
+   "name": "retrieve_bm25_acr",
+   "local_chars": 1346,
+   "donor_chars": 1000,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/acr.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1346,
+   "host": "scripts/agentware_lib/retrieval/acr.py",
+   "floor_chars": 1000,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/acr.py::acr",
+    "scripts/agentware_lib/retrieval/acr.py::freshness",
+    "scripts/agentware_lib/retrieval/acr.py::source_weight",
+    "scripts/agentware_lib/retrieval/acr.py::answer_age_days",
+    "scripts/agentware_lib/retrieval/acr.py::date_age_days"
+   ],
+   "rationale": "The ACR score and each of its inputs (freshness, source weight, the two age readers) are separately named because each is independently testable and the composite is not."
+  },
+  {
+   "name": "retrieve_bm25_embed_scored",
+   "local_chars": 1921,
+   "donor_chars": 1964,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/hybrid.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1964
+  },
+  {
+   "name": "run_ab_gate",
+   "local_chars": 1564,
+   "donor_chars": 1532,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/regressiongate.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1564,
+   "host": "scripts/agentware_lib/retrieval/regressiongate/abgate.py",
+   "floor_chars": 1532,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/regressiongate/abgate.py::_run_ab_gate_ns",
+    "scripts/agentware_lib/retrieval/regressiongate/abgate.py::_extract_head_scripts",
+    "scripts/agentware_lib/retrieval/regressiongate/abgate.py::_extract_head_cli",
+    "scripts/agentware_lib/retrieval/regressiongate/abgate.py::_ab_head_recall",
+    "scripts/agentware_lib/retrieval/regressiongate/abgate.py::_cleanup_head_cli"
+   ],
+   "rationale": "The HEAD-side extraction is the part that touches the filesystem and must clean up after itself, so it is named separately from the comparison it feeds."
+  },
+  {
+   "name": "save_index",
+   "local_chars": 1763,
+   "donor_chars": 1058,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1763
+  },
+  {
+   "name": "save_lanes",
+   "local_chars": 182,
+   "donor_chars": 194,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/features/fanout.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 194
+  },
+  {
+   "name": "scan_entry_files",
+   "local_chars": 744,
+   "donor_chars": 1126,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1126
+  },
+  {
+   "name": "scan_unindexed",
+   "local_chars": 587,
+   "donor_chars": 588,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 588
+  },
+  {
+   "name": "scan_worklog",
+   "local_chars": 476,
+   "donor_chars": 1080,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/worklog.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1080,
+   "host": "scripts/agentware_lib/knowledge/worklog.py",
+   "floor_chars": 476,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/worklog.py::scan_worklog_markers"
+   ],
+   "rationale": "Reduced to the back-compat wrapper it is in the winning tree: `scan_worklog_markers` owns the marker vocabulary (bare/blockquote/bullet forms, the four promotion-reference spellings, cross-category resolution and WAIVED) and returns the richer record, while this keeps the (unpromoted, total) signature and the exit semantics every existing caller depends on."
+  },
+  {
+   "name": "split_frontmatter",
+   "local_chars": 958,
+   "donor_chars": 1051,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/core/frontmatter.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1051,
+   "host": "scripts/agentware_lib/core/frontmatter.py",
+   "floor_chars": 891,
+   "absorbs": [
+    "scripts/agentware_lib/core/frontmatter.py::_frontmatter_block"
+   ],
+   "rationale": "The parser opened with four lines of fence search that were written verbatim at eight other sites, two of them in this same module. Publishing the search as `_frontmatter_block` is what let two ceiling rows be paid down in other files (`_promote_frontmatter` 13 -> 6, `_stamp_work_artifact` 14 -> 7) without either of them growing a private copy of it, and it removes the class of bug the nine copies made possible: two readers of the same document disagreeing about whether it HAS a block. The helper is total and three-valued on purpose — None for no opening fence AND for a fence never closed, a real empty block when the fences touch — and the host keeps every field-parsing decision it ever had, which is what its own floor is there to hold. 12 branches -> 8."
+  },
+  {
+   "name": "stale_entries",
+   "local_chars": 924,
+   "donor_chars": 1047,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/ops/freshness.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1047
+  },
+  {
+   "name": "swe_build_ledger_row",
+   "local_chars": 1312,
+   "donor_chars": 1320,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bench.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 1320
+  },
+  {
+   "name": "swe_score_task",
+   "local_chars": 1896,
+   "donor_chars": 1514,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bench.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 1896,
+   "host": "scripts/agentware_lib/retrieval/bench/benchswe.py",
+   "floor_chars": 1514,
+   "absorbs": [
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::swe_task_passed",
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::swe_build_ledger_row",
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::swe_aggregate_seeds",
+    "scripts/agentware_lib/retrieval/bench/benchswe.py::_dirs_identical"
+   ],
+   "rationale": "Pass/fail, the ledger row, seed aggregation and the tree-comparison are each named so a scoring change is visible as an edit to the thing that decides it."
+  },
+  {
+   "name": "tag_consistency_errors",
+   "local_chars": 964,
+   "donor_chars": 948,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 964,
+   "host": "scripts/agentware_lib/knowledge/index/indexvalidate.py",
+   "floor_chars": 260,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_tag_map_forward_errors",
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_tag_map_backref_errors"
+   ],
+   "rationale": "The forward direction (every entry tag appears in the map) and the backref direction (every map row points at a live entry) are separate walks over separate data; the parent is their union. Both are named because a one-directional tag check passes on exactly the corruption the other catches."
+  },
+  {
+   "name": "validate_index",
+   "local_chars": 3200,
+   "donor_chars": 2780,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/knowledge/index.py"
+   ],
+   "adjudication": "decomposed",
+   "winner_chars": 3200,
+   "host": "scripts/agentware_lib/knowledge/index/indexvalidate.py",
+   "floor_chars": 876,
+   "absorbs": [
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_entry_required_errors",
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_entry_identity_errors",
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_entry_optional_errors",
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_entry_shape_errors",
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_validate_entry_tag_errors",
+    "scripts/agentware_lib/knowledge/index/indexvalidate.py::_validate_tag_map_errors"
+   ],
+   "rationale": "One validator became six per-concern error collectors (required fields, identity, optional fields, shape, entry tags, tag map) with the parent as the order they run in. Naming all six is what separates that from six dropped checks -- a validator that silently stops checking one field reports PASSED, which is the failure this table exists to make impossible."
+  },
+  {
+   "name": "write_bm25_cache",
+   "local_chars": 909,
+   "donor_chars": 391,
+   "winner": "local",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/bm25.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 909
+  },
+  {
+   "name": "write_scorecard",
+   "local_chars": 472,
+   "donor_chars": 488,
+   "winner": "donor",
+   "local_sites": [
+    "scripts/agentware_legacy.py"
+   ],
+   "donor_sites": [
+    "scripts/agentware_lib/retrieval/scorecard.py"
+   ],
+   "adjudication": "longer-body",
+   "winner_chars": 488
+  }
+ ]
+}

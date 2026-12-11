@@ -169,9 +169,9 @@ Nothing personal is ever committed: the repo is **pure steering**, and your know
    └─────────── POST ──────────┘  self-assess → assessment.md → promote learnings
 ```
 
-The toolkit guarantees *how* knowledge is written; the agent decides *what*. Retrieval is byte-identical (no LLM/RNG/network/wall-clock in ranking), proven by guard tests: `test_recall_json_is_byte_identical_across_runs`, `test_cli_imports_are_stdlib_only`, `test_recall_leaves_entire_kb_tree_unchanged` (`tests/test_invariants.py`).
+The toolkit guarantees *how* knowledge is written; the agent decides *what*. Retrieval is byte-identical (no LLM/RNG/network/wall-clock in ranking), proven by guard tests: `test_recall_json_is_byte_identical_across_runs`, `test_cli_imports_are_stdlib_only`, `test_recall_leaves_entire_kb_tree_unchanged` (`tests/gates/test_invariants.py`).
 
-Full walkthrough: [docs/GUIDE.md](docs/GUIDE.md) · plan format: [docs/loop.md](docs/loop.md) · rationale: [docs/methodology.md](docs/methodology.md).
+Full walkthrough: [docs/GUIDE.md](docs/GUIDE.md) · plan format: [docs/loop.md](docs/loop.md) · rationale: [docs/methodology.md](docs/methodology.md) · changing agentware itself: [docs/architecture.md](docs/architecture.md) · adding a feature step by step: [docs/add-a-feature.md](docs/add-a-feature.md).
 
 ---
 
@@ -299,9 +299,38 @@ agentware is honest about where it's *not yet* industry-standard:
 
 ---
 
+## Architecture
+
+`scripts/agentware` is a thin entrypoint: a `sys.path` bootstrap and a guarded
+dispatch tail, and nothing else. Every line of domain code lives in
+**[`scripts/agentware_lib/`](scripts/agentware_lib/README.md)** — a stdlib-only,
+layered Python package of 203 modules. Layers import strictly downward —
+**core → knowledge → retrieval → ops → features → cli** (`cli` is the leaf that
+assembles the parser and `main()`) — and an upward module-level import is a test
+failure, not a style note. Each of the 45 verbs is declared by the module that
+owns it, so adding one touches exactly one file. The generated
+[`catalog/modules.json`](catalog/modules.json) manifest and the
+[router table](scripts/agentware_lib/README.md) map each module to what it owns
+and its test file. The full contract lives in
+[`docs/architecture.md`](docs/architecture.md).
+
+> **This README is the public/marketing face — it is _not_ the source of truth.**
+> Badges and prose here (including any test-count badge) can lag the code. The
+> authoritative, machine-checked docs are
+> [`docs/architecture.md`](docs/architecture.md) (the contributor's map, whose
+> module map, layer table and ceiling table are rendered from the manifest and
+> gated against it), the [module router](scripts/agentware_lib/README.md), and
+> the [User Guide](docs/GUIDE.md) (operator-facing).
+
+---
+
 ## Contributing
 
-PRs and issues welcome. agentware governs *itself* the same way it governs your work — changes to its own steering/skills/loop go through a plan, a `!! WARNING !!` self-extension gate, and the `steering lint` + benchmark gates before they ship. Run `python3 -m unittest discover -s tests` and `scripts/agentware audit --with-tests` before opening a PR.
+PRs and issues welcome. agentware governs *itself* the same way it governs your work — changes to its own steering/skills/loop go through a plan, a `!! WARNING !!` self-extension gate, and the `steering lint` + benchmark gates before they ship.
+
+Start with **[`CONTRIBUTING.md`](CONTRIBUTING.md)**: where code goes in the layered package, the checks to run before you open a PR (the suite is four tier-scoped runs — see [`tests/README.md`](tests/README.md)), and the commit and PR conventions. Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md); release notes live in the [Changelog](CHANGELOG.md).
+
+**Found a security problem?** Do not open a public issue — [`SECURITY.md`](SECURITY.md) has the private reporting process, the supported versions and the scope.
 
 ## License
 

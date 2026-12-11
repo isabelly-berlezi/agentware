@@ -1,0 +1,7 @@
+{
+  "schema": "agentware/portability-debt@1",
+  "note": "SHRINK-ONLY, and now EMPTY. Every row was a finding the five-surface portability gate reported on this tree, with the plan task that removed it. A finding above a row's count, or at a location with no row, fails the gate; so does a row the tree no longer produces. Rows carry no token text: the 'environment' needles are private (R-LOC-03) and this file is committed. Task 83 cleared the last three rows and asserts this file stays empty, so the gate is green on its own terms rather than through a subtraction.",
+  "captured": "2026-08-14, branch merge/modularize, task 12",
+  "cleared": "2026-08-20, branch merge/modularize, task 83 -- the three surviving rows (tests/baselines/baseline-donor.json, tests/fixtures/nodeids-donor.json, tests/fixtures/preserved-surface.json) named task 58 as their owner, which after task 58 closed was a dangling pointer. They were cleared by REDACTING the token inside each frozen capture rather than by deleting the row that carried it: a capture rewritten to hide a deletion destroys the only record of what the other tree contained. See tests/_neutrality_redact.py.",
+  "rows": []
+}
